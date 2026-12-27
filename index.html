@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>課諮師的 AI 工作術｜三十分鐘，從選課諮詢到升學輔導（有聲簡報 87 頁）</title>
+<meta name="description" content="課諮師 AI 增能研習｜課諮師的 AI 工作術：角色分工與 AI 認知、建立資料庫查規定算學分、適性輔導與親師溝通、學習歷程與小論文、升學選擇與模擬面試、教材設計與校務行政，87 頁逐頁解說與 Edge TTS 有聲導覽。">
+<style>
+
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --text:#1a1a1a; --sub:#4a4a4a;
+  --accent:#0f766e; --accent2:#115e59; --border:#e2e5ea; --shadow:rgba(0,0,0,.10);
+  --barbg:#ffffff; --thumbbg:#eceef2; --thumbactive:#0f766e; --ok:#0d9488;
+}
+html[data-theme="dark"], body[data-theme="dark"]{
+  --bg:#0c1114; --panel:#141c20; --text:#f3f4f6; --sub:#c2c7d0;
+  --accent:#2dd4bf; --accent2:#14b8a6; --border:#26323a; --shadow:rgba(0,0,0,.5);
+  --barbg:#10181c; --thumbbg:#1c272d; --thumbactive:#2dd4bf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  background:var(--bg); color:var(--text);
+  height:100vh; display:flex; flex-direction:column; overflow:hidden;
+  transition:background .3s,color .3s;
+}
+/* ---- Top bar ---- */
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--barbg);border-bottom:1px solid var(--border);box-shadow:0 2px 10px var(--shadow);z-index:20;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:260px}
+.logo{width:42px;height:42px;border-radius:12px;flex:none;background:linear-gradient(135deg,#0f766e,#14b8a6);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:900}
+h1{font-size:19px;font-weight:800;letter-spacing:.3px;line-height:1.15}
+.subttl{font-size:12px;color:var(--sub);font-weight:500;margin-top:3px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px 13px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .12s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sec-input{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px 10px;white-space:nowrap}
+.sec-input input{width:46px;border:none;background:transparent;color:var(--text);font-size:15px;font-weight:700;text-align:center;outline:none}
+.sec-input select{border:none;background:transparent;color:var(--text);font-size:13px;font-weight:700;outline:none;cursor:pointer;max-width:170px}
+.sec-input select option{color:#111}
+.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--sub);background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:7px 11px;cursor:pointer;user-select:none;white-space:nowrap}
+.chk input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.voice-pill{font-size:12px;color:var(--sub);background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:7px 10px;white-space:nowrap}
+.voice-pill b{color:var(--accent)}
+/* ---- Main split ---- */
+main{flex:1;display:flex;min-height:0;position:relative}
+.slide-pane{flex:0 0 66%;max-width:66%;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px;position:relative;overflow:hidden}
+.slide-pane img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 10px 34px var(--shadow);background:#fff}
+.text-pane{flex:1;min-width:0;background:var(--panel);border-left:1px solid var(--border);padding:22px 24px;overflow-y:auto;display:flex;flex-direction:column}
+.pagechip{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:3px 12px;border-radius:20px;margin-bottom:10px;line-height:1.5}
+.sectionchip{font-size:12px;color:var(--sub);font-weight:600;margin:0 0 8px 2px}
+.text-pane h2{font-size:21px;font-weight:800;line-height:1.35;margin-bottom:10px;color:var(--text);border-bottom:3px solid var(--accent);padding-bottom:10px}
+.audio-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-bottom:12px;flex-wrap:wrap}
+.audio-row .dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;display:inline-block}
+.audio-row.playing .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.audio-row button{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.audio-row button:hover{border-color:var(--accent)}
+.progress{height:5px;border-radius:99px;background:var(--thumbbg);overflow:hidden;margin-bottom:14px}
+.progress > i{display:block;height:100%;width:0%;background:var(--accent);transition:width .15s linear}
+.text-pane p{font-size:16px;line-height:1.7;color:var(--sub);margin-bottom:11px;letter-spacing:.15px;text-align:justify}
+.text-pane p:last-child{margin-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;color:var(--sub);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:2px 9px}
+details.vis,details.narr{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px;font-size:13px;color:var(--sub);line-height:1.65}
+details.vis summary,details.narr summary{cursor:pointer;font-weight:700;color:var(--accent);outline:none}
+details.vis p,details.narr p{margin-top:6px;font-size:13px;line-height:1.65}
+/* Nav arrows over slide */
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:rgba(15,118,110,.85);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .2s,transform .12s;z-index:6}
+.nav-arrow:hover{background:var(--accent2);transform:translateY(-50%) scale(1.08)}
+.nav-arrow.prev{left:14px}
+.nav-arrow.next{right:14px}
+.playing-badge{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(17,24,39,.86);color:#fff;font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:999px;z-index:7;opacity:0;pointer-events:none;transition:opacity .2s}
+.playing-badge.show{opacity:1}
+/* ---- Thumbnail strip ---- */
+.filmstrip{background:var(--barbg);border-top:1px solid var(--border);padding:7px 12px;display:flex;align-items:center;gap:10px;z-index:15}
+.strip-scroll{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 7px;scroll-behavior:smooth;flex:1}
+.strip-scroll::-webkit-scrollbar{height:8px}
+.strip-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.thumb{flex:none;width:112px;height:63px;border-radius:7px;cursor:pointer;border:3px solid transparent;background:var(--thumbbg);position:relative;overflow:hidden;transition:border-color .15s,transform .12s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb:hover{transform:translateY(-2px)}
+.thumb.active{border-color:var(--thumbactive)}
+.thumb .tn{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-top-right-radius:6px}
+.jump{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);white-space:nowrap;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:5px 9px}
+.jump input{width:46px;border:none;background:transparent;color:var(--text);font-size:14px;font-weight:700;text-align:center;outline:none}
+/* ---- Footer ---- */
+footer{background:var(--barbg);border-top:1px solid var(--border);text-align:center;font-size:12px;color:var(--sub);padding:7px 10px}
+footer b{color:var(--text)}
+/* ---- Fullscreen ---- */
+#fs{position:fixed;inset:0;background:#000;z-index:9000;display:none;align-items:center;justify-content:center;flex-direction:column}
+#fs.show{display:flex}
+#fsImg{max-width:100vw;max-height:100vh;object-fit:contain}
+.fs-arrow{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font-size:28px;z-index:3}
+.fs-arrow:hover{background:rgba(255,255,255,.3)}
+.fs-arrow.p{left:18px}.fs-arrow.n{right:18px}
+.fs-ui{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.6);padding:8px 12px;border-radius:999px;z-index:4;flex-wrap:wrap;justify-content:center}
+.fs-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.fs-btn:hover{background:rgba(255,255,255,.22)}
+.fs-count{position:absolute;top:16px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;z-index:4}
+.fs-progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.2);z-index:3}
+.fs-progress > i{display:block;height:100%;width:0%;background:#2dd4bf;transition:width .15s linear}
+@media (max-width: 900px){
+  main{flex-direction:column}
+  .slide-pane{flex:0 0 48%;max-width:100%;padding:10px}
+  .text-pane{border-left:none;border-top:1px solid var(--border);padding:14px 16px}
+  .text-pane h2{font-size:18px}
+  .text-pane p{font-size:14.5px;line-height:1.65}
+  h1{font-size:17px}
+  .voice-pill{display:none}
+}
+
+</style>
+</head>
+<body data-theme="light">
+<header>
+  <div class="brand">
+    <div class="logo">AI</div>
+    <div>
+      <h1>課諮師的 AI 工作術｜有聲簡報</h1>
+      <div class="subttl">課諮師 AI 增能研習・六個模組、87 頁逐頁旁白・Edge TTS 有聲導覽</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="sec-input" title="設定自動播放秒數（未勾選「播完旁白才換頁」時使用）">
+      <span>秒數</span><input id="secIn" type="number" min="1" max="120" value="8"><span>秒</span>
+    </div>
+    <button class="btn" id="autoBtn">▶ 自動播放</button>
+    <label class="chk" title="開啟後，自動播放會播完整頁旁白才換頁；關閉則依上方秒數換頁">
+      <input type="checkbox" id="waitSpeak" checked> 播完旁白才換頁
+    </label>
+    <span class="voice-pill" title="語音由 Microsoft Edge TTS 產生，臺灣女聲，語速 -5%">🔊 Edge TTS：<b>曉臻（臺灣女聲）</b></span>
+    <div class="sec-input" title="設定旁白播放速度">
+      <span>語速</span>
+      <select id="rateSel">
+        <option value="0.75">0.75×</option>
+        <option value="0.85">0.85×</option>
+        <option value="0.95">0.95×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.1">1.1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+    </div>
+    <button class="btn" id="speakBtn">🔊 播放旁白</button>
+    <button class="btn primary" id="fsBtn">⛶ 全螢幕播放</button>
+    <button class="btn" id="themeBtn">🌙 深色</button>
+  </div>
+</header>
+
+<main>
+  <section class="slide-pane">
+    <div class="playing-badge" id="badge">旁白播放中…</div>
+    <button class="nav-arrow prev" id="prev" aria-label="上一頁">‹</button>
+    <img id="mainImg" src="" alt="投影片">
+    <button class="nav-arrow next" id="next" aria-label="下一頁">›</button>
+  </section>
+  <section class="text-pane" id="textPane">
+    <span class="pagechip" id="chip">第 1 / 87 頁</span>
+    <div class="sectionchip" id="sectionchip"></div>
+    <h2 id="title"></h2>
+    <div class="audio-row" id="audioRow">
+      <span class="dot"></span>
+      <button id="audioBtn" type="button" title="只播放本頁旁白，不自動換頁">▶ 播放</button>
+      <span id="audioTime">0:00 / 0:00</span>
+      <span style="opacity:.75">（空白鍵可播放／暫停）</span>
+    </div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div id="body"></div>
+  </section>
+</main>
+
+<div class="filmstrip">
+  <div class="jump">
+    <span>跳頁</span>
+    <input id="jumpIn" type="number" min="1" max="87" value="1">
+    <span>/ 87</span>
+  </div>
+  <div class="strip-scroll" id="strip"></div>
+</div>
+
+<footer>臺北市立麗山高中 · <b>林獻升老師</b>　｜　課諮師 AI 增能研習・課諮師的 AI 工作術（87 頁）</footer>
+
+<!-- Fullscreen -->
+<div id="fs">
+  <button class="fs-arrow p" id="fsPrev" aria-label="上一頁">‹</button>
+  <img id="fsImg" src="" alt="">
+  <button class="fs-arrow n" id="fsNext" aria-label="下一頁">›</button>
+  <div class="fs-count" id="fsCount"></div>
+  <div class="fs-ui">
+    <button class="fs-btn" id="fsSpeak">🔊 播放旁白</button>
+    <button class="fs-btn" id="fsAuto">▶ 自動播放</button>
+    <button class="fs-btn" id="fsExit">✕ 離開全螢幕</button>
+  </div>
+  <div class="fs-progress"><i id="fsProgBar"></i></div>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+const TOTAL = 87;
+const SLIDES = [{"n": 1, "section": "開場與導覽", "title": "課諮師的 AI 工作術", "kind": "封面", "intro": "各位課諮師夥伴，大家好。接下來三十分鐘，我們來談一件很實際的事：怎麼讓 AI 幫忙翻資料、寫草稿，把時間留給坐在你面前的學生。", "visual": "深藍色底封面：左側是黃色標籤「課諮師 AI 研習」、白色大標「課諮師的 AI 工作術」、副標「三十分鐘，從選課諮詢到升學輔導」與「臺北市立麗山高中 林獻升老師」；右側是蜥蜴、青蛙、蝴蝶三隻生物的插畫與 LSSH BIO 字樣。", "keywords": ["課諮師", "AI 工作術", "選課諮詢", "升學輔導", "研習簡報"], "img": "slides/slide_001.jpg", "thumb": "thumbs/slide_001.jpg", "audio": "audio/slide_001.mp3", "dur": 14.016}, {"n": 2, "section": "開場與導覽", "title": "這三件事，你一定很熟悉", "kind": "痛點分析", "intro": "先想一想，課諮師平常的時間，都花到哪裡去了？第一，資訊超載：考招簡章每年都改，光是查找就很花時間。第二，重複答詢：同樣的問題，一個學期要回答好幾十次。第三，行政記憶流失：資深的夥伴一離開，累積的經驗也跟著不見。", "visual": "左側是老師坐在堆滿文件的桌前、頭上冒出問號的插畫，周圍有 ColleGo、課程地圖、歷屆 FAQ 等小圖示；右側三張卡片依序是「資訊超載」「重複答詢」「行政記憶流失」，各附一句說明。", "keywords": ["資訊超載", "重複答詢", "行政記憶流失", "痛點"], "img": "slides/slide_002.jpg", "thumb": "thumbs/slide_002.jpg", "audio": "audio/slide_002.mp3", "dur": 26.328}, {"n": 3, "section": "開場與導覽", "title": "今天的六個模組", "kind": "課程目錄", "intro": "今天的內容，分成六個模組。先談角色分工，還有 AI 可以信到什麼程度；再動手建立學校自己的資料庫，查規定、算學分；接著是適性輔導和親師溝通，還有學習歷程檔案；第五個模組，談升學選擇和模擬面試；最後，用 AI 準備說明會、班會和行政文件。", "visual": "六張編號卡片分成兩欄三列：1 角色分工與 AI 認知、2 建立資料庫查規定、3 適性輔導與親師溝通、4 學習歷程與小論文、5 升學選擇與模擬面試、6 教材設計與校務行政，每張卡片右側都有對應小圖示。", "keywords": ["六個模組", "角色分工", "建立資料庫", "適性輔導", "學習歷程", "升學選擇"], "img": "slides/slide_003.jpg", "thumb": "thumbs/slide_003.jpg", "audio": "audio/slide_003.mp3", "dur": 26.424}, {"n": 4, "section": "開場與導覽", "title": "開始以前，先說好兩件事", "kind": "前提提醒", "intro": "開始以前，先說好兩件事。影片裡的升學日期和數字，是依照 116 學年度的公告整理的，明年再看，一定要重新核對。選課的規定，每個學校不一樣，請以你們學校的課程計畫和選課手冊為準。", "visual": "兩張並排大卡：左側橘色標示「升學規定」，說明「依 116 學年度簡章與公告整理，每年都要重新核對」；右側綠色標示「選課規定」，說明「各校不同，以自己學校的課程計畫與手冊為準」。", "keywords": ["116 學年度", "升學規定", "選課規定", "使用前提"], "img": "slides/slide_004.jpg", "thumb": "thumbs/slide_004.jpg", "audio": "audio/slide_004.mp3", "dur": 20.928}, {"n": 5, "section": "模組一｜角色分工與 AI 認知", "title": "模組一：角色分工與 AI 認知", "kind": "模組扉頁", "intro": "模組一，角色分工和 AI 認知。先弄清楚自己的位置，再決定 AI 可以幫什麼忙；把人和 AI 的分界畫清楚，後面的工具才用得安心。", "visual": "深藍色模組扉頁：左側圓形徽章裡是三個人像圖示，右側白字「模組一　角色分工與 AI 認知」，下方有學士帽、愛心、機器人三個小圖示與六段進度條，第一段亮黃色。", "keywords": ["模組一", "角色分工", "AI 認知", "使用界線"], "img": "slides/slide_005.jpg", "thumb": "thumbs/slide_005.jpg", "audio": "audio/slide_005.mp3", "dur": 13.632}, {"n": 6, "section": "模組一｜角色分工與 AI 認知", "title": "輔導鐵三角，各有專長", "kind": "角色分工", "intro": "108 課綱之後，學校裡有三個角色，一起陪學生做選擇。課程諮詢教師，負責選課規劃、學習歷程選材，還有升學管道的說明；專任輔導教師，負責解釋性向和興趣測驗，陪學生探索生涯，也處理情緒和危機；導師最了解學生平常的樣子，也是第一線的家長聯絡人。", "visual": "三張並排直式卡片：課程諮詢教師（選課規劃、學習歷程選材、升學管道）、專任輔導教師（測驗解釋、生涯探索、情緒與危機處理）、導師（日常觀察、班級經營、第一線親師溝通），各有不同顏色的圖示。", "keywords": ["輔導鐵三角", "課程諮詢教師", "專任輔導教師", "導師", "角色分工"], "img": "slides/slide_006.jpg", "thumb": "thumbs/slide_006.jpg", "audio": "audio/slide_006.mp3", "dur": 27.648}, {"n": 7, "section": "模組一｜角色分工與 AI 認知", "title": "想一想，該找誰？", "kind": "情境練習", "intro": "來看一個情境。學生來問選課，卻說：我最近都睡不著，選什麼課都沒差了。這時候，你會怎麼做？A 是馬上打開課程地圖，幫他排課；B 是先陪他，再請輔導教師一起接手；C 是請 AI 給他一段安慰的話。先想三秒鐘。", "visual": "上方紫色對話框是學生的話：「我最近都睡不著，選什麼課都沒差了。」下方三個選項卡：A 馬上打開課程地圖幫他排課、B 先陪他再請輔導教師一起接手、C 請 AI 給他一段安慰的話。", "keywords": ["情境練習", "情緒訊號", "轉介", "選課諮詢"], "img": "slides/slide_007.jpg", "thumb": "thumbs/slide_007.jpg", "audio": "audio/slide_007.mp3", "dur": 24.648}, {"n": 8, "section": "模組一｜角色分工與 AI 認知", "title": "先顧人，再談選課", "kind": "解答與行動", "intro": "答案是 B。這句話的重點，不是選課，是睡不著，還有「都沒差了」。先停下來聽他說，再告訴他，你想請輔導老師一起幫忙，而且當天就聯絡。這一類的狀況，不要交給 AI 處理。", "visual": "綠色標題列寫「B 先陪他，再請輔導教師一起接手」；下方三張綠色打勾卡：停下選課聽他說、說明你想請輔導老師一起幫忙、當天就聯絡不要只留紙條；底部紅色提醒「情緒危機，不交給 AI 處理」。", "keywords": ["先顧人", "情緒危機", "輔導教師", "當天聯絡"], "img": "slides/slide_008.jpg", "thumb": "thumbs/slide_008.jpg", "audio": "audio/slide_008.mp3", "dur": 19.944}, {"n": 9, "section": "模組一｜角色分工與 AI 認知", "title": "一般的聊天 AI，為什麼會答錯？", "kind": "對話對照", "intro": "分工清楚了，再來認識 AI。如果你直接問聊天 AI：我們學校高二上，第幾週以前可以退選？它可能很有自信地告訴你，開學後第二週以內。問題是，它根本沒有讀過你們學校的手冊。這種聽起來合理、其實沒有根據的答案，就叫做幻覺。", "visual": "上方是老師的提問框：「我們學校高二上，第幾週以前可以退選？」下方是 AI 的回答框：「依規定，請於開學後第二週內提出申請。」底部紅色提醒：「它沒讀過你們的手冊，卻答得很肯定」。", "keywords": ["聊天 AI", "幻覺", "退選", "查證"], "img": "slides/slide_009.jpg", "thumb": "thumbs/slide_009.jpg", "audio": "audio/slide_009.mp3", "dur": 25.536}, {"n": 10, "section": "模組一｜角色分工與 AI 認知", "title": "換一種用法，只讀你給的資料", "kind": "工具說明", "intro": "另一種工具，是先上傳自己的資料，再請 AI 根據這些資料回答。簡報裡介紹的 NotebookLM，就是這一類。它的答案會附上引註，點下去，就能看到原文段落；資料裡沒有寫的事，它應該要告訴你找不到。", "visual": "左側插畫是筆電螢幕寫著「課諮 AI 智庫」，周圍有課程計畫書、選課輔導手冊、課程地圖、歷屆 FAQ 等小圖示連進螢幕，旁邊有 AI 小機器人；右側三張卡：只根據上傳的文件回答、答案附上引註（點下去就能看到原文段落）、資料裡沒有就說沒有。", "keywords": ["NotebookLM", "引註", "上傳文件", "有根據的回答"], "img": "slides/slide_010.jpg", "thumb": "thumbs/slide_010.jpg", "audio": "audio/slide_010.mp3", "dur": 20.616}, {"n": 11, "section": "模組一｜角色分工與 AI 認知", "title": "名字改了，答案還是要核對", "kind": "對照圖解", "intro": "不過，名字改了，答案還是要核對。先提醒一下，這個工具在 2026 年 7 月改名了：以前叫 NotebookLM，現在改叫 Gemini Notebook。如果你打開網頁，找不到舊的名字，不用緊張，是同一個工具，後面我們就簡單叫它「筆記本」。但有根據，不等於一定正確。如果你放的是去年的簡章，它會很認真地答出舊規定；如果手冊本身寫得不清楚，它也可能會猜錯意思。所以，重要的答案，一定要點開引註，回到原文核對。", "visual": "左側對照：以前是 NotebookLM，現在是 Gemini Notebook（2026 年 7 月改名），下方提醒「找不到舊名字，不用緊張」；右側橙框「有根據，不等於一定對」列出兩個 ×（放去年簡章會答舊規定、手冊不清楚可能猜錯意思）與一個 ✓（重要答案點引註回原文核對）。", "keywords": ["Gemini Notebook", "NotebookLM", "改名", "核對引註", "有根據不等於正確"], "img": "slides/slide_011.jpg", "thumb": "thumbs/slide_011.jpg", "audio": "audio/slide_011.mp3", "dur": 42.12}, {"n": 12, "section": "模組一｜角色分工與 AI 認知", "title": "上傳以前，先守住個資", "kind": "紅線提醒", "intro": "還有一條紅線，就是個資。教育部的注意事項說得很明白：姓名、照片、學號、聯絡方式、住址、家庭狀況和輔導紀錄，上傳前都要先拿掉。另外，要用學校提供的教育版帳號，不要用個人帳號來處理學生資料或校務文件。", "visual": "上方紅框「這些資料，上傳前先拿掉」下有三張卡：姓名、照片、學號；聯絡方式、住址；家庭狀況、輔導紀錄。下方藍框「用學校提供的教育版帳號，不用個人帳號處理學生資料或校務文件」，頁尾註明資料來源為教育部《中小學使用生成式人工智慧注意事項 2.1》。", "keywords": ["個資", "去識別化", "教育版帳號", "教育部注意事項"], "img": "slides/slide_012.jpg", "thumb": "thumbs/slide_012.jpg", "audio": "audio/slide_012.mp3", "dur": 24.24}, {"n": 13, "section": "模組二｜建立資料庫、查規定、算學分", "title": "模組二：建立資料庫、查規定、算學分", "kind": "模組扉頁", "intro": "模組二，建立資料庫，查規定、算學分。只要三個步驟，今天下班以前就可以完成，讓學校的規定變成一個問得到、查得快的筆記本。", "visual": "深青色模組扉頁：左側圓形徽章裡是資料庫圖示，右側白字「模組二　建立資料庫　查規定、算學分」，下方有書本、放大鏡、計算機三個小圖示與六段進度條，第二段亮黃色。", "keywords": ["模組二", "建立資料庫", "查規定", "算學分"], "img": "slides/slide_013.jpg", "thumb": "thumbs/slide_013.jpg", "audio": "audio/slide_013.mp3", "dur": 14.28}, {"n": 14, "section": "模組二｜建立資料庫、查規定、算學分", "title": "第一步，把文件找齊", "kind": "四卡重點", "intro": "第一步，把文件找齊。最重要的兩份，是課程計畫書和選課輔導手冊；再加上課程地圖，還有學校累積的歷屆常見問答。小技巧是，檔名前面加上學年度，舊版不要混進來。", "visual": "四張直卡：課程計畫書（開課、學分的正式依據）、選課輔導手冊（加退選、轉班群的流程）、課程地圖（每個班群三年修什麼）、歷屆常見問答（老師們回答過的問題）；下方提醒「檔名加上學年度，舊版不要混進來」。", "keywords": ["課程計畫書", "選課輔導手冊", "課程地圖", "常見問答", "學年度"], "img": "slides/slide_014.jpg", "thumb": "thumbs/slide_014.jpg", "audio": "audio/slide_014.mp3", "dur": 18.648}, {"n": 15, "section": "模組二｜建立資料庫、查規定、算學分", "title": "第二步，建筆記本、上傳", "kind": "三步驟", "intro": "第二步，建筆記本、上傳。開一個新的筆記本，名稱寫清楚，例如「115 學年度課程諮詢」，再把文件拖進去，也可以貼上 ColleGo! 學類介紹的網址。貼完以後，先問一題，確認它真的讀得到內容。一個筆記本只放同一個學年度的資料，以後要更新就很簡單。", "visual": "三個藍色編號圓圈對應三張卡：1 開一個新的筆記本（名稱寫清楚，例如「115 學年度課程諮詢」）、2 把文件拖進去、3 貼上 ColleGo! 學類介紹的網址（貼完先問一題，確認它讀得到）。", "keywords": ["筆記本", "上傳文件", "ColleGo!", "學年度命名"], "img": "slides/slide_015.jpg", "thumb": "thumbs/slide_015.jpg", "audio": "audio/slide_015.mp3", "dur": 28.128}, {"n": 16, "section": "模組二｜建立資料庫、查規定、算學分", "title": "第三步，先考它三題", "kind": "三題檢核", "intro": "第三步，很多人會跳過，就是先考它三題。第一題，問手冊裡有答案的，例如轉班群的申請時間，看它找得對不對；第二題，故意問手冊裡沒有的，例如校慶哪一天補假，看它會不會老實說沒有；第三題，問最容易搞混的規定，例如退選和停修差在哪裡。三題都過關，再分享給同事。", "visual": "三張編號卡：1 手冊裡有答案的（例：轉班群的申請時間？）、2 手冊裡沒有寫的（例：校慶哪一天補假？）、3 很容易搞混的（例：退選和停修，差在哪裡？）；下方提醒「三題都過關，再分享給同事」。", "keywords": ["三題檢核", "找得到", "說沒有", "分得清楚"], "img": "slides/slide_016.jpg", "thumb": "thumbs/slide_016.jpg", "audio": "audio/slide_016.mp3", "dur": 29.376}, {"n": 17, "section": "模組二｜建立資料庫、查規定、算學分", "title": "實戰一，比對選修課", "kind": "提示詞範例", "intro": "資料庫好了，來做第一個實戰：比對選修課。學生想讀資訊工程，該修哪些加深加廣選修？請它同時比對申請入學簡章、校內課程地圖，還有 ColleGo! 的資料，列出課名、年級和理由，最後說明這個學類最看重的兩項能力。最後一句最重要：每一項都要附上來源，文件沒寫的，就說「未記載」。", "visual": "左側紫色框是可直接貼進筆記本的提示詞，要求綜合比對申請入學簡章、校內課程地圖與 ColleGo! 資料，列出資工學類優先修的加深加廣選修（課名、年級、理由）、最看重的兩項能力，每項附來源，沒寫就說「未記載」；右側「這樣寫的用意」三點：三份資料一起比對、列出課名年級理由、每一項附來源沒寫就說未記載。", "keywords": ["提示詞", "選修比對", "資訊工程", "來源", "未記載"], "img": "slides/slide_017.jpg", "thumb": "thumbs/slide_017.jpg", "audio": "audio/slide_017.mp3", "dur": 31.896}, {"n": 18, "section": "模組二｜建立資料庫、查規定、算學分", "title": "學群和學類，別混在一起", "kind": "概念對照", "intro": "這裡有兩個小地方要注意。第一，資訊工程是學類，它屬於資訊學群，名稱寫對，AI 才不會找錯。第二，不同的答案，在不同的文件裡：檢定、篩選、採計科目，要看招生簡章；能力和選修建議，要看 ColleGo!；學校有沒有開這門課，要看校內課程地圖；沒有開的，可以用自主學習補上。", "visual": "左側說明學群與學類的差別：學群是十八學群之一（資訊學群），學類是學群底下的一類（資訊工程學類）；右側表格「想知道／要看哪一份」：檢定、篩選、採計科目看招生簡章；能力與選修建議看 ColleGo!；學校有沒有開課看校內課程地圖。", "keywords": ["學群", "學類", "招生簡章", "ColleGo!", "課程地圖"], "img": "slides/slide_018.jpg", "thumb": "thumbs/slide_018.jpg", "audio": "audio/slide_018.mp3", "dur": 29.808}, {"n": 19, "section": "模組二｜建立資料庫、查規定、算學分", "title": "實戰二，問清楚校規", "kind": "提示詞範例", "intro": "第二個實戰，是問清楚校規。請嚴格根據選課輔導手冊回答：學生在高二上想退選或停修選修課，必須在開學後第幾週申請？要經過哪些處室核准？請條列標準流程，並附上資料來源的頁碼。要跟家長說明以前，多做一步：點開引註，翻到手冊那一頁，確認學年度和適用對象。不要跟家長說「AI 說可以」，要說「手冊第 12 頁寫的是……」。這樣說，家長比較安心，你也站得住腳。", "visual": "左側紫色框提示詞：嚴格根據《選課輔導手冊》回答，高二上想退選或停修選修課須在開學後第幾週申請？要經過哪些處室核准？條列標準流程並附上資料來源頁碼。右側「跟家長說明以前，多做一步」三步：點開引註翻到手冊那一頁、確認學年度和適用對象、跟家長說「手冊第幾頁這樣寫」；下方對照 ╳「AI 說可以。」✓「手冊第 12 頁寫的是……」。", "keywords": ["提示詞", "校規", "退選停修", "頁碼", "家長溝通"], "img": "slides/slide_019.jpg", "thumb": "thumbs/slide_019.jpg", "audio": "audio/slide_019.mp3", "dur": 40.872}, {"n": 20, "section": "模組二｜建立資料庫、查規定、算學分", "title": "畢業學分有三條底線", "kind": "數字重點", "intro": "再來是高三最緊張的，畢業學分。普通型高中的最低標準，是總學分 150，其中必修至少要有 102 學分及格，選修至少 40 學分。三條都要過，不能只看總數。資優班或其他班別，組成會不一樣，要看學校的課程計畫。", "visual": "三張大數字卡：藍色 150 畢業總學分、橘色 102 必修及格、綠色 40 選修及格；下方提醒「三條都要過，不能只看總數」，並註明是普通型高中的最低標準，班別不同以學校課程計畫為準。", "keywords": ["畢業學分", "150", "102", "40", "普通型高中"], "img": "slides/slide_020.jpg", "thumb": "thumbs/slide_020.jpg", "audio": "audio/slide_020.mp3", "dur": 24.504}, {"n": 21, "section": "模組二｜建立資料庫、查規定、算學分", "title": "練習一題，還差多少？", "kind": "練習題", "intro": "來練習一題。有一位學生，必修及格 100 學分，選修 44 學分，合計 144 學分。他還差多少，才能畢業？A 是差 2 學分；B 是差 6 學分，其中至少 2 個是必修；C 是已經可以畢業。", "visual": "左側表格：這位學生目前及格學分，必修 100、選修 44、合計 144；右側三個選項卡：A 差 2 學分、B 差 6 學分其中至少 2 個是必修、C 已經可以畢業。", "keywords": ["練習題", "學分預檢", "必修", "選修"], "img": "slides/slide_021.jpg", "thumb": "thumbs/slide_021.jpg", "audio": "audio/slide_021.mp3", "dur": 20.664}, {"n": 22, "section": "模組二｜建立資料庫、查規定、算學分", "title": "看總數，也要看類別", "kind": "計算解答", "intro": "答案是 B。總學分還差 6 個：150 減 144 等於 6；必修還差 2 個：102 減 100 等於 2；選修 44，已經超過 40。所以他要補 6 個學分，而且裡面至少有 2 個，必須是必修。", "visual": "綠色標題列「B 差 6 學分，其中至少 2 個是必修」；下方三張計算卡：總學分 150−144＝6、必修 102−100＝2、選修 44 已經超過 40。", "keywords": ["解答", "總學分", "必修", "選修", "加總"], "img": "slides/slide_022.jpg", "thumb": "thumbs/slide_022.jpg", "audio": "audio/slide_022.mp3", "dur": 20.016}, {"n": 23, "section": "模組二｜建立資料庫、查規定、算學分", "title": "請 AI 預檢，先遮住身分", "kind": "三步驟", "intro": "這種核對，可以請 AI 先做一次預檢。但是上傳以前，先把姓名、學號、班級座號全部刪掉，改用自己訂的代號，對照表只留在校內。接著上傳學校的學分規定，包含部定、校訂必修，加深加廣和多元選修，讓它有標準可以比對。最後請它列成表格：應修多少、已修多少、還差多少、可以補哪些課。", "visual": "三張步驟卡：1 刪掉姓名、學號、班級座號，改用自訂的代號，對照表留在校內；2 上傳學分規定（部定、校訂必修，加深加廣、多元選修）；3 請它列成表格（應修、已修、還差多少、可以補哪些課）。", "keywords": ["學分預檢", "去識別化", "代號", "表格"], "img": "slides/slide_023.jpg", "thumb": "thumbs/slide_023.jpg", "audio": "audio/slide_023.mp3", "dur": 32.04}, {"n": 24, "section": "模組二｜建立資料庫、查規定、算學分", "title": "預檢是提醒，不是判定", "kind": "對照提醒", "intro": "不過，預檢只是提醒，不是判定。不要因為 AI 說可以畢業，就告訴學生沒問題；正確的用法，是讓它找出疑點，再由註冊組確認。加總的數字，自己再算一次。重補修、抵免和轉學生的情況特別複雜，更要逐一人工核對。", "visual": "兩張對照卡：紅卡 ╳「AI 說可以畢業，就告訴學生沒問題」；綠卡 ✓「AI 找出疑點，再由註冊組確認」。下方兩張橘勾卡：加總的數字自己再算一次；重補修、抵免、轉學生逐一人工核對。", "keywords": ["預檢", "註冊組", "人工核對", "重補修"], "img": "slides/slide_024.jpg", "thumb": "thumbs/slide_024.jpg", "audio": "audio/slide_024.mp3", "dur": 24.336}, {"n": 25, "section": "模組二｜建立資料庫、查規定、算學分", "title": "把分散的資料接在一起", "kind": "整合圖解", "intro": "學校的資料，常常散在各處室，像一座一座的小島。教務處有排課和學分規定；輔導室有測驗說明和生涯資料，但是不要放進個案；學科中心有課綱和選修介紹。放在同一本筆記本，大家查到的答案就會一致。", "visual": "左側插畫：三座小島分別標示教務處（排課與學分規定）、輔導室（測驗與生涯資料）、學科中心（課綱整合），以橋梁連到中間的「同一個筆記本」；右側三張卡說明各處室可提供的資料，輔導室特別註明不含個案。", "keywords": ["跨處室整合", "教務處", "輔導室", "學科中心", "共同筆記本"], "img": "slides/slide_025.jpg", "thumb": "thumbs/slide_025.jpg", "audio": "audio/slide_025.mp3", "dur": 21.672}, {"n": 26, "section": "模組二｜建立資料庫、查規定、算學分", "title": "權限要分開，每年做一次交接", "kind": "權限與交接", "intro": "分享的時候，權限要分清楚。編輯者可以增加、刪除資料，建議只留給一到兩位負責人；其他的課諮師和導師，設成檢視者就夠用了。特別注意，編輯者還能把筆記本再分享出去，所以人數要少。最後，把更新變成每年的習慣：每年暑假，複製一本，改成新的學年度，換掉舊的計畫書、手冊和簡章，把這一年累積的新問答加進去，再重新考它三題。人會調動，但是整理好的資料庫，留得下來。", "visual": "左側權限卡：編輯者可增加、刪除資料，留給一到兩位負責人；檢視者可查詢、閱讀，給其他課諮師、導師，並提醒「編輯者也能再分享出去，人數要少」。右側年度交接四步：複製一本改成新學年度、換掉舊的計畫書手冊簡章、把這一年的新問答加進去、重新考它三題；下方「人會調動，資料庫留得下來」。", "keywords": ["權限", "編輯者", "檢視者", "年度交接", "資料庫維運"], "img": "slides/slide_026.jpg", "thumb": "thumbs/slide_026.jpg", "audio": "audio/slide_026.mp3", "dur": 41.64}, {"n": 27, "section": "模組三｜適性輔導與親師溝通", "title": "模組三：適性輔導與親師溝通", "kind": "模組扉頁", "intro": "模組三，適性輔導和親師溝通。這一段，會從最常被問的問題開始：數 A，還是數 B？再談晤談技巧、個案陪伴，還有家長日怎麼說明。", "visual": "深綠色模組扉頁：左側圓形徽章裡是指南針圖示，右側白字「模組三　適性輔導與親師溝通」，下方有天秤、對話氣泡、房子三個小圖示與六段進度條，第三段亮黃色。", "keywords": ["模組三", "適性輔導", "親師溝通", "數 A 數 B"], "img": "slides/slide_027.jpg", "thumb": "thumbs/slide_027.jpg", "audio": "audio/slide_027.mp3", "dur": 15.312}, {"n": 28, "section": "模組三｜適性輔導與親師溝通", "title": "數 A 和數 B，差在哪裡？", "kind": "對照圖解", "intro": "數 A 和數 B，都是高二的必修，差別在內容。數 A 的三角和角公式、空間向量、矩陣運算，學得比較深，推理和計算也比較多。數 B 談平面向量、連續複利、經緯線、透視比例，比較貼近生活情境。兩門課都沒有微積分，微積分是在高三的加深加廣選修，數學甲和數學乙。", "visual": "兩張並排卡：數學 A 包含三角和角公式、空間向量、矩陣運算，推理和計算比較多；數學 B 包含平面向量、連續複利、經緯線、透視比例，連結生活情境。底部提醒「兩門課都沒有微積分，微積分在高三的數甲、數乙」。", "keywords": ["數學 A", "數學 B", "微積分", "數學甲", "數學乙"], "img": "slides/slide_028.jpg", "thumb": "thumbs/slide_028.jpg", "audio": "audio/slide_028.mp3", "dur": 29.88}, {"n": 29, "section": "模組三｜適性輔導與親師溝通", "title": "116 申請入學，數學怎麼採計？", "kind": "長條圖", "intro": "很多學生會問，大學到底看不看數學？116 學年度的申請入學，不採計數學的，有 979 個系組，接近一半；只採數 A 的，有 631 個；只採數 B 的，有 257 個；兩種都可以的，有 125 個。不過，這些是全部的統計，真正要看的，是學生想讀的那幾個系。", "visual": "橫向長條圖（單位：系組數）：不採數學 979、只採數 A 631、只採數 B 257、A 或 B 都可以 125；資料來源為大學招聯會公布、116 學年度申請入學；底部提醒「真正要看的，是學生想讀的那幾個系」。", "keywords": ["116 申請入學", "數學採計", "系組數", "招聯會"], "img": "slides/slide_029.jpg", "thumb": "thumbs/slide_029.jpg", "audio": "audio/slide_029.mp3", "dur": 28.8}, {"n": 30, "section": "模組三｜適性輔導與親師溝通", "title": "這樣想，對嗎？", "kind": "選擇題", "intro": "所以，如果學生這樣說，你會怎麼回答？「快一半的系不看數學，那我選數 B 比較輕鬆，應該沒差。」對，還是不對？不一定，要先查目標校系。", "visual": "上方紫色對話框是學生的想法：「快一半的系不看數學，那我選數 B 比較輕鬆，應該沒差。」下方兩個選項卡：○ 對，反正不看數學；✕ 不一定，要先查目標校系。", "keywords": ["選擇題", "數學採計", "目標校系", "迷思"], "img": "slides/slide_030.jpg", "thumb": "thumbs/slide_030.jpg", "audio": "audio/slide_030.mp3", "dur": 15.744}, {"n": 31, "section": "模組三｜適性輔導與親師溝通", "title": "陪他算一算，選擇的代價", "kind": "三步驟", "intro": "比較好的方式，是陪他算一算選擇的代價。第一，會失去哪些選項？把想讀的校系列出來，查採計科目。第二，學得來嗎？看高一數學的成績和花的時間。第三，省下的時間要做什麼？有計畫，才算是優勢。也別忘了，分科測驗有數甲，現在也恢復了數乙。", "visual": "三張編號卡：1 會失去哪些選項？把想讀的校系列出來查採計科目；2 學得來嗎？看高一數學的成績和花的時間；3 省下的時間要做什麼？有計畫才算是優勢。底欄提醒「分科測驗有數甲，也恢復了數乙」。", "keywords": ["選擇代價", "採計科目", "數學成績", "時間規劃"], "img": "slides/slide_031.jpg", "thumb": "thumbs/slide_031.jpg", "audio": "audio/slide_031.mp3", "dur": 30.504}, {"n": 32, "section": "模組三｜適性輔導與親師溝通", "title": "請 AI 幫忙整理比較表", "kind": "提示詞範例", "intro": "這種查表的工作，很適合交給 AI。請它依照當年度簡章，把每個校系在繁星、申請、分發的數學採計科目與檢定標準列成一張表，分別說明選數 A、選數 B 時，哪些校系不能報名。附上頁碼，最後加上一句：不要替學生做決定。因為決定，應該是學生自己做的。", "visual": "左側提示詞框：學生想讀的三個校系，依上傳的當年度簡章，列出各校系在繁星、申請、分發的數學採計科目與檢定標準，分別說明選數 A、選數 B 時哪些校系不能報名，附上頁碼，不要替學生做決定。右側「這樣寫的用意」三點：繁星申請分發分開列、分別看選 A 選 B 的影響、決定由學生自己做。", "keywords": ["提示詞", "數學採計比較表", "繁星申請分發", "附頁碼", "不替學生決定"], "img": "slides/slide_032.jpg", "thumb": "thumbs/slide_032.jpg", "audio": "audio/slide_032.mp3", "dur": 27.768}, {"n": 33, "section": "模組三｜適性輔導與親師溝通", "title": "找 AI 當學生，先練習晤談", "kind": "提示詞範例", "intro": "晤談的技巧需要練習，但是很難找到人陪你練。你可以請 AI 當學生：請它扮演一位高一學生，想讀資工，卻不想寫程式，也說不出原因；有點防衛，回答簡短，一次只說一到兩句。你是課諮師，等你說「結束」，再離開角色，給你三點回饋。因為學生是虛構的，可以放心說錯話。練習結束，請它給你三種回饋：開放式問題你問了幾個？有沒有太快給建議？哪一句可以換個說法？記得，AI 的反應是模擬的，不能代表真實學生；真正的學生，還是要靠你用眼睛看、用耳朵聽。", "visual": "左側「在聊天 AI 裡練習」提示詞：扮演一位高一學生，想讀資工卻不想寫程式，也說不出原因；有點防衛，回答簡短，一次只說一到兩句；老師說「結束」才離開角色並給三點回饋。右側「結束以後，請它給回饋」三點：開放式問題問了幾個、有沒有太快給建議、哪一句可以換個說法；底部提醒「虛構的學生，可以放心說錯話」「AI 的反應是模擬的，不能代表真實學生」。", "keywords": ["提示詞", "角色扮演", "晤談練習", "開放式問句", "AI 回饋"], "img": "slides/slide_033.jpg", "thumb": "thumbs/slide_033.jpg", "audio": "audio/slide_033.mp3", "dur": 51.12}, {"n": 34, "section": "模組三｜適性輔導與親師溝通", "title": "同樣一句開場，結果不一樣", "kind": "對話對照", "intro": "來聽聽看，兩種開場的差別。第一種說法：不寫程式怎麼讀資工？你要多努力。學生只會說，喔……好啦，對話就結束了。換一種說法：聽起來，資工有吸引你的地方，是哪一個部分？他可能就會告訴你：我喜歡把東西做出來，可是一個人看螢幕，好悶。原來，他不是討厭程式，是不喜歡一個人悶著學。", "visual": "左側紅框「急著給建議，話就停了」：老師說「不寫程式怎麼讀資工？你要多努力。」學生只回「喔……好啦。」右側綠框「先聽他說，話就接下去」：老師說「聽起來，資工有吸引你的地方。是哪一個部分？」學生回「我喜歡把東西做出來，可是一個人看螢幕，好悶。」", "keywords": ["對話示例", "開放式提問", "先聽再說", "晤談技巧"], "img": "slides/slide_034.jpg", "thumb": "thumbs/slide_034.jpg", "audio": "audio/slide_034.mp3", "dur": 33.888}, {"n": 35, "section": "模組三｜適性輔導與親師溝通", "title": "一個個案：數學卡關的創客", "kind": "個案分析", "intro": "接下來，看一個完整的個案：數學卡關的創客。這位學生很想讀資訊工程，在機器人社，動手能力非常強，可是數學常常不及格。如果你是他的課諮師，你會從哪裡開始？第一步，不是鼓勵他，也不是勸退他，是先查清楚門檻：目標校系要檢定數 A 嗎？門檻在哪一標？和現在差多少？有沒有看 APCS 的系組？116 申請入學約有五十個。有沒有相近的學類？像資訊管理、數位內容、人機互動。", "visual": "左側插畫是學生在桌前組裝機器人；中間三張特質卡：很想讀資訊工程系、數學常常不及格、在機器人社動手能力非常強。右側「第一步，先查門檻」三點：目標校系要檢定數 A 嗎、門檻在哪一標、和現在差多少；有沒有看 APCS 的系組（116 申請入學約有五十個）；有沒有相近的學類（資訊管理、數位內容、人機互動）。", "keywords": ["個案", "資訊工程", "APCS", "校系門檻", "相近學類"], "img": "slides/slide_035.jpg", "thumb": "thumbs/slide_035.jpg", "audio": "audio/slide_035.mp3", "dur": 45.6}, {"n": 36, "section": "模組三｜適性輔導與親師溝通", "title": "第二步，把實作變成證據", "kind": "改寫對照", "intro": "第二步，把實作變成證據。只寫「我做了一台機器人」，教授看不出能力。改成這樣：轉彎一直偏，我量了三次，發現兩個輪子的轉速不同。這就是邏輯。再補上程式版本、測試紀錄、修改前後的比較。當然，數學還是要補，可以從機器人用得到的單元開始。", "visual": "三欄對照：只寫「我做了一台機器人」→ 改成「轉彎一直偏，我量了三次，發現兩個輪子的轉速不同」→ 再補程式版本、測試紀錄、修改前後的比較。底部提醒「數學還是要補，從用得到的單元開始」。", "keywords": ["實作證據", "學習歷程", "改寫", "測試紀錄"], "img": "slides/slide_036.jpg", "thumb": "thumbs/slide_036.jpg", "audio": "audio/slide_036.mp3", "dur": 28.776}, {"n": 37, "section": "模組三｜適性輔導與親師溝通", "title": "第三步，換一種說法", "kind": "對話改寫", "intro": "第三步，換一種說法。不要一開口就說：數學這樣，資工很難啦。可以先問：你怎麼發現輪子轉速不一樣的？先肯定他的方法。再告訴他：這裡用到的比例和角度，就是數學。最後，訂一個小目標：我們先挑一個單元，試兩週好嗎？", "visual": "上方紅框是原本的話「數學這樣，資工很難啦。」下方三張綠色打勾卡：先肯定他的方法「你怎麼發現輪子轉速不一樣的？」、再連回現實「這裡用到的比例和角度，就是數學。」、最後訂一個小目標「我們先挑一個單元，試兩週好嗎？」", "keywords": ["晤談語言", "先肯定", "連結現實", "小目標"], "img": "slides/slide_037.jpg", "thumb": "thumbs/slide_037.jpg", "audio": "audio/slide_037.mp3", "dur": 26.232}, {"n": 38, "section": "模組三｜適性輔導與親師溝通", "title": "家長日，先聽懂擔心", "kind": "痛點卡片", "intro": "每次家長日，課諮師都會遇到很多焦慮的眼神。有人怕選錯課，是不是就完了；有人怕沒有補習，會不會輸人；也有人說，學習歷程到底在看什麼。先聽懂擔心，再談規定。", "visual": "左側插畫是老師與兩位家長對談；右側三張卡片對應三種擔心：怕選錯「選錯課，是不是就完了？」、怕落後「沒有補習，會不會輸人？」、看不懂「學習歷程到底在看什麼？」", "keywords": ["家長日", "親師溝通", "焦慮", "同理"], "img": "slides/slide_038.jpg", "thumb": "thumbs/slide_038.jpg", "audio": "audio/slide_038.mp3", "dur": 18.768}, {"n": 39, "section": "模組三｜適性輔導與親師溝通", "title": "考試還是重要，但舞台變多了", "kind": "對比圖解", "intro": "說明新舊制度，可以用一個對比。以前，一次大考，決定去哪裡。現在，繁星、申請、分發，各看不同的表現，孩子可以找適合自己的路。但是，避免說「考試不重要了」：申請入學要先過學測的篩選，分發入學，主要還是看考試成績。", "visual": "左右對比：以前「一次大考，決定去哪裡」；現在「繁星、申請、分發，各看不同的表現」。底部橘色提醒「避免說『考試不重要了』，分發入學，主要還是看考試成績」。", "keywords": ["多元入學", "考試成績", "家長說明", "繁星申請分發"], "img": "slides/slide_039.jpg", "thumb": "thumbs/slide_039.jpg", "audio": "audio/slide_039.mp3", "dur": 26.112}, {"n": 40, "section": "模組三｜適性輔導與親師溝通", "title": "請 AI 起草家長日說明", "kind": "提示詞範例", "intro": "家長日的資料，可以請 AI 先起草。先給它資料，再給它限制：對象是高一家長，說明時間 15 分鐘；依據上傳的選課手冊，擬出大綱，並回答「選錯課怎麼辦」等五個常見問題；語氣溫和，不用術語；每個答案先回應擔心，再說規定；規定要附頁碼，不要保證錄取結果。這種保證的話，AI 的草稿裡常常會出現。", "visual": "左側「先給它資料，再給它限制」提示詞：對象高一家長、說明 15 分鐘，依選課手冊擬大綱並回答「選錯課怎麼辦」等五個常見問題，語氣溫和不用術語，每個答案先回應擔心再說規定，規定附頁碼、不保證錄取結果。右側「這樣寫的用意」：先回應擔心再說規定、附上手冊頁碼、不保證錄取結果。", "keywords": ["提示詞", "家長日", "選課手冊", "不保證錄取"], "img": "slides/slide_040.jpg", "thumb": "thumbs/slide_040.jpg", "audio": "audio/slide_040.mp3", "dur": 31.632}, {"n": 41, "section": "模組三｜適性輔導與親師溝通", "title": "把線索一步一步接起來", "kind": "流程圖解", "intro": "把這些方法接起來，就是一套生涯探索的流程。先由輔導教師解釋測驗結果，陪學生看懂興趣、性向和價值觀；再到 ColleGo!，從十八學群裡挑三個來認識；接著對照校系門檻和自己的成績；最後選一門課，或一個活動，實際去試試看。AI 整理線索，方向由學生自己決定。", "visual": "左側插畫是學生看著 ColleGo! 與 AI 介面；右側四個步驟：1 興趣、性向、價值觀（由輔導教師解釋測驗結果）、2 十八學群裡挑三個來認識（用 ColleGo! 看學什麼、要什麼能力）、3 對照校系門檻和自己的成績、4 選一門課或一個活動去試試看。底部「AI 整理線索，學生決定方向」。", "keywords": ["生涯探索", "ColleGo!", "測驗解釋", "行動嘗試"], "img": "slides/slide_041.jpg", "thumb": "thumbs/slide_041.jpg", "audio": "audio/slide_041.mp3", "dur": 28.08}, {"n": 42, "section": "模組四｜學習歷程與小論文", "title": "模組四：學習歷程與小論文", "kind": "模組扉頁", "intro": "模組四，學習歷程檔案和小論文。重點是，讓 AI 當教練，而不是當槍手；把提問、檢查和回饋交給 AI，把內容和決定留給學生。", "visual": "深紫色模組扉頁：左側圓形徽章裡是資料夾圖示，右側白字「模組四　學習歷程與小論文」，下方有鉛筆、日曆、打勾板三個小圖示與六段進度條，第四段亮黃色。", "keywords": ["模組四", "學習歷程", "小論文", "AI 教練"], "img": "slides/slide_042.jpg", "thumb": "thumbs/slide_042.jpg", "audio": "audio/slide_042.mp3", "dur": 14.376}, {"n": 43, "section": "模組四｜學習歷程與小論文", "title": "大學怎麼看？三重二不", "kind": "概念表格", "intro": "學生最常問，大學教授到底在看什麼？大學招聯會公告過一個原則，叫做三重二不。三重，是看重核心能力、校內的學習活動，還有資料的真實和學生自己準備；二不，是不必每一項都具備，也不是以量取勝。所以，不用跟別人比厚度。件數也常常被搞混：課程學習成果，每學年最多勾選 6 件，申請大學時，一個校系最多只看 3 件；多元表現，每學年最多勾選 10 件，申請的時候最多也是 10 件。有的校系要求得更少，還是要看當年的簡章。", "visual": "左側「三重」（核心能力、校內學習、真實自主）與「二不」（不必每一項都具備、不是以量取勝）；右側表格「上傳很多，大學只看幾件」：課程學習成果每學年勾選最多 6 件、大學參採最多 3 件；多元表現每學年最多 10 件、大學參採最多 10 件，註明依簡章為準。", "keywords": ["三重二不", "核心能力", "課程學習成果", "多元表現", "件數上限"], "img": "slides/slide_043.jpg", "thumb": "thumbs/slide_043.jpg", "audio": "audio/slide_043.mp3", "dur": 46.488}, {"n": 44, "section": "模組四｜學習歷程與小論文", "title": "做一張選材評估表", "kind": "評估表格", "intro": "作品很多，怎麼挑？可以做一張選材評估表：左邊寫作品，上面寫三個標準：看得出能力嗎？有反思嗎？有沒有自己的特色？讓學生自己先打分數，再請 AI 依準則追問：為什麼給三顆星？證據在哪裡？最後，由課諮師陪他選出三件。說得出理由，比分數重要。", "visual": "左側表格以作品為列（校園蚊蟲調查、英文單字小考、社區訪談報告）、能力／反思／獨特三個評分欄；右側三步：1 學生自己先打分數、2 AI 依準則追問理由、3 課諮師陪他選出三件。", "keywords": ["選材評估表", "作品挑選", "能力", "反思", "獨特"], "img": "slides/slide_044.jpg", "thumb": "thumbs/slide_044.jpg", "audio": "audio/slide_044.mp3", "dur": 30.936}, {"n": 45, "section": "模組四｜學習歷程與小論文", "title": "流水帳怎麼變成歷程？", "kind": "對照示例", "intro": "同一份作品，寫法不一樣，教授看到的東西就不一樣。第一種：我們分組做實驗，學到很多，很有趣。這就是流水帳；只放考卷、簡報截圖，也算流水帳。第二種：第一次捕到的蚊子很少，我們發現誘蚊器放在風口，換了位置再試。只多了一句話，就看得出他遇到什麼困難、怎麼解決，以及有什麼改變。", "visual": "左右對照：左側紅框是流水帳「我們分組做實驗，學到很多，很有趣。」（只放考卷、簡報截圖也算流水帳）；右側綠框是修改後「第一次捕到的蚊子很少，我們發現誘蚊器放在風口，換了位置再試。」下方註明「看得出困難、做法和改變」。", "keywords": ["流水帳", "學習歷程", "反思", "證據", "具體描述"], "img": "slides/slide_045.jpg", "thumb": "thumbs/slide_045.jpg", "audio": "audio/slide_045.mp3", "dur": 32.784}, {"n": 46, "section": "模組四｜學習歷程與小論文", "title": "請 AI 當教授，只提問，不代寫", "kind": "提示詞範例", "intro": "接下來，請 AI 當教授，只提問，不代寫。讓學生自己使用：請扮演大學審查教授，閱讀我的課程成果，指出三個看不懂或缺少證據的地方；每一點用一個問題問我，不要替我改寫，也不要補上我沒做過的事。為什麼不能代寫？因為這是學生自己的學習歷程；而且面試的時候，教授一追問，就答不出來了。", "visual": "左側「讓學生自己使用」提示詞：請扮演大學審查教授，閱讀我的課程成果，指出三個看不懂或缺少證據的地方，每一點用一個問題問我，不要替我改寫，也不要補上我沒做過的事。右側「這樣寫的用意」：只提問不改寫、指出缺少證據的地方、改寫留給學生自己做。底部「代寫，面試一問就答不出來」。", "keywords": ["提示詞", "模擬教授", "只提問不代寫", "學習歷程"], "img": "slides/slide_046.jpg", "thumb": "thumbs/slide_046.jpg", "audio": "audio/slide_046.mp3", "dur": 31.008}, {"n": 47, "section": "模組四｜學習歷程與小論文", "title": "反思寫作，五個問題串成一段話", "kind": "五問流程", "intro": "反思不知道怎麼寫，可以用五個問題串成一段話：Why，為什麼選這個主題？What，遇到什麼問題或瓶頸？How，我怎麼克服？Learn，學到什麼觀念或能力？Next，接下來想做什麼？我們用蚊子當例子：教室蚊子多，想知道是從哪裡來的；第一週誘蚊器幾乎沒抓到；查資料，改放在沒有風的角落；學到一次只改一個條件，才能比較；接下來想比較水溝和花盆，哪邊比較多。把五個回答接起來，就是一段反思。", "visual": "五張直欄卡：Why 為什麼選這個主題（教室蚊子多，想知道從哪裡來）、What 遇到什麼問題或瓶頸（第一週誘蚊器幾乎沒抓到）、How 我怎麼克服（查資料，改放在沒有風的角落）、Learn 學到什麼觀念或能力（一次只改一個條件才能比較）、Next 接下來想做什麼（想比較水溝和花盆哪邊比較多）；下方註明把五個回答接起來就是一段反思。", "keywords": ["反思寫作", "Why What How Learn Next", "蚊子實驗", "學習歷程"], "img": "slides/slide_047.jpg", "thumb": "thumbs/slide_047.jpg", "audio": "audio/slide_047.mp3", "dur": 42.072}, {"n": 48, "section": "模組四｜學習歷程與小論文", "title": "把 AI 變成反思教練", "kind": "提示詞範例", "intro": "這五個問題，也可以把 AI 變成反思教練。請學生用學校帳號操作，請它依 Why、What、How、Learn、Next 的順序，一次只問一個問題；回答太籠統時，追問細節；最後只列出說過的重點，不要替學生寫成文章。這樣，內容是學生的，文字也是學生的，AI 只負責把話問出來。", "visual": "左側「學生用學校帳號操作」提示詞：我要寫課程成果的反思，主題是【作品名稱】，請依 Why、What、How、Learn、Next 的順序一次只問我一個問題，回答太籠統時追問細節，最後列出我說過的重點，不要替我寫成文章。右側「這樣寫的用意」：一次只問一題、太籠統就追問、內容和文字都是學生的。", "keywords": ["提示詞", "反思教練", "一次一題", "追問", "學校帳號"], "img": "slides/slide_048.jpg", "thumb": "thumbs/slide_048.jpg", "audio": "audio/slide_048.mp3", "dur": 27.792}, {"n": 49, "section": "模組四｜學習歷程與小論文", "title": "自主學習，做得完，比難更重要", "kind": "對比圖解", "intro": "高一的自主學習計畫，最常見的問題，是題目太大。有學生說，我要自學量子力學，三週以後就停下來了。換一個小一點的題目：我要用手機記錄月亮的位置，每週有事做，也看得到成果。重點是有沒有照計畫做，遇到困難又怎麼調整。做得完，比難更重要。", "visual": "左右對比：左側紅卡「我要自學量子力學」三週以後就停下來了；右側綠卡「我要用手機，記錄月亮的位置」每週有事做，也看得到成果。下方「看重的是：有沒有照計畫做、遇到困難怎麼調整」。", "keywords": ["自主學習", "題目大小", "執行力", "反思調整"], "img": "slides/slide_049.jpg", "thumb": "thumbs/slide_049.jpg", "audio": "audio/slide_049.mp3", "dur": 27.768}, {"n": 50, "section": "模組四｜學習歷程與小論文", "title": "十八週可以這樣安排", "kind": "時程表", "intro": "如果以一個學期十八週來規劃，可以這樣安排：1 到 2 週訂題目、寫計畫；3 到 5 週找資料、學工具；6 到 12 週動手做、每週記錄；13 到 15 週整理資料、請人看；16 到 18 週做成果、寫反思。另外，規定是三年合計至少 18 節，怎麼安排，要看自己的學校。", "visual": "橫向五段時程：1–2 週訂題目、寫計畫；3–5 週找資料、學工具；6–12 週動手做、每週記錄；13–15 週整理資料、請人看；16–18 週做成果、寫反思。下方「規定三年合計至少 18 節，安排方式看學校」。", "keywords": ["自主學習", "十八週", "時程規劃", "18 節"], "img": "slides/slide_050.jpg", "thumb": "thumbs/slide_050.jpg", "audio": "audio/slide_050.mp3", "dur": 27.288}, {"n": 51, "section": "模組四｜學習歷程與小論文", "title": "小論文比賽，先看 AI 規定", "kind": "規定對照", "intro": "再來談小論文，先提醒一個很重要的規定。全國高中小論文寫作比賽，115 學年度的實施計畫寫明：內容不可以用 AI 產生，連摘要、翻譯和改寫，都不行。可以用的，是用 AI 協助發想主題；指導老師在校內初選的時候，也要和學生討論，確認內容不是 AI 生成的。", "visual": "左右對比：紅卡 ✕「用 AI 產生內容」，摘要、翻譯、改寫、圖表都不可以；綠卡 ✓「用 AI 協助發想主題」。下方「指導老師要和學生討論，確認內容不是 AI 生成的」，頁尾資料為 115 學年度全國高中小論文寫作比賽實施計畫。", "keywords": ["小論文", "AI 規定", "115 學年度", "比賽實施計畫"], "img": "slides/slide_051.jpg", "thumb": "thumbs/slide_051.jpg", "audio": "audio/slide_051.mp3", "dur": 27.216}, {"n": 52, "section": "模組四｜學習歷程與小論文", "title": "AI 初評，只當檢查員", "kind": "檢核表", "intro": "那 AI 還能幫什麼忙？可以請它當檢查員：把比賽規定上傳，請它檢查頁數是不是 A4 四到十頁、六大段落有沒有缺、正文的引註文末有沒有列出來、文獻至少 3 篇而且不全是網路資料。只請它指出位置和問題，不請它改寫任何一句，這樣就不會踩到比賽的紅線。", "visual": "表格「AI 可以檢查／例子」四列：頁數（A4 四到十頁）、架構（六大段落有沒有缺）、引註（正文有，文末也要有）、文獻（至少 3 篇，不全是網路資料）；底部「不請它改寫任何一句」。", "keywords": ["AI 初評", "檢查員", "小論文格式", "引註", "文獻"], "img": "slides/slide_052.jpg", "thumb": "thumbs/slide_052.jpg", "audio": "audio/slide_052.mp3", "dur": 26.16}, {"n": 53, "section": "模組四｜學習歷程與小論文", "title": "用量規，給具體的評語", "kind": "量規與評語", "intro": "如果是課堂作業或自主學習成果，可以請 AI 依照量規，先寫評語的草稿。量規先訂清楚：格式看標題、圖表、引註一不一致；前言看研究問題清不清楚；文獻看有沒有支持自己的論點；研究方法看別人能不能照著做；反思看說不說得出限制。好的評語有三個部分：先說具體的優點，例如你寫出了誘蚊器的高度，別人可以照著做；再說待改進的地方，指出是第幾頁、圖的資料從哪裡來；最後給一個下一步，讓學生知道今天晚上可以先改什麼。每一點都要指出位置。", "visual": "左側量規表格：格式、前言、文獻、研究方法、反思五個評分項目與要看什麼；右側「好的評語，有三個部分」：優點（具體指出寫出誘蚊器高度，別人可以照著做）、待改進（第 3 頁的圖沒有說明資料從哪裡來）、下一步（先補圖的來源，再檢查其他兩張圖）；下方「每一點都要指出位置」。", "keywords": ["量規", "評語", "優點", "待改進", "下一步"], "img": "slides/slide_053.jpg", "thumb": "thumbs/slide_053.jpg", "audio": "audio/slide_053.mp3", "dur": 46.104}, {"n": 54, "section": "模組四｜學習歷程與小論文", "title": "老師才是評分的人", "kind": "四步驟", "intro": "使用以前，先做一次校正：自己先改三份當作標準，再請 AI 改同樣三份，比一比差在哪裡；然後修正量規，再用在全班。每一份評語看過，才發給學生。分數由老師決定，AI 不打成績，這是我們的專業，也是我們的責任。", "visual": "四張編號卡：1 自己先改三份當作標準、2 請 AI 改同樣三份比一比差在哪裡、3 修正量規再用在全班、4 每份評語看過才發給學生。底部「分數由老師決定，AI 不打成績」。", "keywords": ["評分", "老師決定", "AI 校正", "量規修正"], "img": "slides/slide_054.jpg", "thumb": "thumbs/slide_054.jpg", "audio": "audio/slide_054.mp3", "dur": 23.232}, {"n": 55, "section": "模組五｜升學選擇與模擬面試", "title": "模組五：升學選擇與模擬面試", "kind": "模組扉頁", "intro": "模組五，升學選擇和模擬面試。高三下學期的時間很趕，先把日期看清楚，再談三條路、落點和面試練習。", "visual": "棕橙色模組扉頁：左側圓形徽章裡是路線圖示，右側白字「模組五　升學選擇與模擬面試」，下方有星號、清單、麥克風三個小圖示與六段進度條，第五段亮黃色。", "keywords": ["模組五", "升學選擇", "模擬面試", "繁星申請分發"], "img": "slides/slide_055.jpg", "thumb": "thumbs/slide_055.jpg", "audio": "audio/slide_055.mp3", "dur": 12.336}, {"n": 56, "section": "模組五｜升學選擇與模擬面試", "title": "三條主要的路，看重的不一樣", "kind": "三欄卡", "intro": "大部分學生會走的，是三條路。繁星推薦，先比在校成績的全校排名百分比；申請入學，先用學測成績篩選，加上學習歷程與二階甄試；分發入學，用分科測驗和學測成績來分發。", "visual": "三張並排卡：繁星推薦（先比在校成績，全校排名百分比）、申請入學（學測篩選，加上學習歷程與二階甄試）、分發入學（以分科測驗和學測成績分發）。", "keywords": ["繁星推薦", "申請入學", "分發入學", "升學管道"], "img": "slides/slide_056.jpg", "thumb": "thumbs/slide_056.jpg", "audio": "audio/slide_056.mp3", "dur": 19.08}, {"n": 57, "section": "模組五｜升學選擇與模擬面試", "title": "116 學年度重要日期", "kind": "年表與階段", "intro": "116 學年度的重要日期，建議先截圖：學測在 1 月 22 日到 24 日，成績 2 月 25 日公布；繁星 3 月 11 日就開始報名，中間只有兩週；接著是 3 月下旬的申請入學、5 月的二階甄試，還有 7 月的分科測驗。所以，不要等到成績出來才討論，太趕了。高三上學期先看校排百分比，列出可能的管道；寒假整理想讀的校系和採計科目；2 月 25 日之後，把成績放進去，只做最後調整。", "visual": "左側日期表：學測 1/22–1/24、學測成績公布 2/25、繁星報名 3/11–3/12、繁星一到七類放榜 3/18、申請入學報名 3/23–3/24、申請一階放榜 3/30、二階甄試 5/13–5/30、分科測驗 7/10–7/11；右側三階段：高三上學期先看校排百分比列出可能管道、寒假整理想讀校系和採計科目、2/25 之後放進成績只做最後調整；底部「從成績公布到繁星報名，只有兩週」。", "keywords": ["116 學年度", "重要日期", "學測", "繁星", "分科測驗"], "img": "slides/slide_057.jpg", "thumb": "thumbs/slide_057.jpg", "audio": "audio/slide_057.mp3", "dur": 39.528}, {"n": 58, "section": "模組五｜升學選擇與模擬面試", "title": "這位學生，可以這樣做嗎？", "kind": "情境練習", "intro": "來考一題，很多學生和家長都會弄錯：我先填繁星當保險，上了如果不喜歡，就放棄，再報申請入學。這樣可以嗎？", "visual": "上方紫色對話框：「我先填繁星當保險，上了如果不喜歡，就放棄，再報申請入學。」下方兩個選項卡：○ 可以，放棄就好；✕ 不可以。", "keywords": ["情境練習", "繁星推薦", "放棄", "申請入學"], "img": "slides/slide_058.jpg", "thumb": "thumbs/slide_058.jpg", "audio": "audio/slide_058.mp3", "dur": 12.984}, {"n": 59, "section": "模組五｜升學選擇與模擬面試", "title": "繁星錄取，不能再報申請", "kind": "解答", "intro": "答案是，不可以。第一到第七類學群，只要錄取，不管有沒有放棄，都不能再報名當年度的申請入學。所以，在學生填繁星以前，一定要問他一句話：如果上了，你真的會去讀嗎？", "visual": "左側綠卡「答：不可以」；右側紅框「第一到第七類學群，只要錄取，不管有沒有放棄，都不能報名當年度的申請入學」；底部「填繁星之前，先問：『上了，你真的會去讀嗎？』」", "keywords": ["繁星推薦", "錄取", "放棄", "申請入學"], "img": "slides/slide_059.jpg", "thumb": "thumbs/slide_059.jpg", "audio": "audio/slide_059.mp3", "dur": 19.032}, {"n": 60, "section": "模組五｜升學選擇與模擬面試", "title": "請 AI 整理三條路的利弊", "kind": "提示詞範例", "intro": "路徑的比較，可以請 AI 幫忙整理。只放數字，不放姓名：校排約前 15%，學測國 12、英 13、數 A 9、社 13、自 10；想讀的目標學類，課程成果以社會調查為主。請它依上傳的簡章，用表格比較繁星、申請、分發的機會與風險，標出資料來源，並且不要預測錄取機率。因為它看不到今年其他考生的狀況。", "visual": "左側「只放數字，不放姓名」提示詞：校排約前 15%，學測國 12、英 13、數 A 9、社 13、自 10，想讀【目標學類】，課程成果以社會調查為主；請依上傳簡章比較繁星、申請、分發的機會與風險，用表格呈現、標出資料來源，不要預測錄取機率。右側「這樣寫的用意」：只放數字不放姓名和學校、比較三條路、不預測錄取機率。", "keywords": ["提示詞", "三條路比較", "不放姓名", "不預測錄取機率"], "img": "slides/slide_060.jpg", "thumb": "thumbs/slide_060.jpg", "audio": "audio/slide_060.mp3", "dur": 33.888}, {"n": 61, "section": "模組五｜升學選擇與模擬面試", "title": "落點網站，為什麼答案不同？", "kind": "三欄卡", "intro": "學生拿著三個落點網站，答案都不一樣，該相信誰？每個網站參考的年份不同；如果校系今年改了採計科目，去年的分數，不等於今年，舊的倍率也不能直接套用；填資料的人不同，樣本也會影響推估。所以，至少比較兩個，再回簡章核對。", "visual": "三張卡：參考的年份不同（去年的分數，不等於今年）、採計科目改了（舊的倍率，不能直接套用）、填資料的人不同（樣本會影響推估）；下方提醒「至少比較兩個，再回簡章核對」。", "keywords": ["落點網站", "參考年份", "採計科目", "樣本", "簡章"], "img": "slides/slide_061.jpg", "thumb": "thumbs/slide_061.jpg", "audio": "audio/slide_061.mp3", "dur": 24.648}, {"n": 62, "section": "模組五｜升學選擇與模擬面試", "title": "志願清單，要有層次", "kind": "表格", "intro": "申請入學的志願，建議分成三個層次：挑戰 2 個，比往年標準稍高；適中 2 個，和往年差不多；保底 2 個，有把握，也願意讀。保底有兩個條件：有把握，而且願意讀；如果上了也不想去，就不是保底。最後，再檢查二階甄試的日期有沒有撞在一起。", "visual": "志願層次表：挑戰 2 個（比往年標準稍高）、適中 2 個（和往年差不多）、保底 2 個（有把握，也願意讀）；下方提醒「再檢查二階甄試的日期有沒有撞在一起」。", "keywords": ["志願清單", "挑戰", "適中", "保底", "二階甄試"], "img": "slides/slide_062.jpg", "thumb": "thumbs/slide_062.jpg", "audio": "audio/slide_062.mp3", "dur": 26.784}, {"n": 63, "section": "模組五｜升學選擇與模擬面試", "title": "模擬口試，先準備三份資料", "kind": "三份資料", "intro": "通過第一階段，接著就是面試。先準備三份資料：校系的甄試說明，看形式、時間和評分項目；學長姊整理的歷年考題；還有學生自己的備審資料。上傳以前，一樣先拿掉姓名、學校與他人資訊。", "visual": "左側插畫是學生看著筆電裡的面試教授；右側三張卡：校系的甄試說明（形式、時間、評分項目）、歷年考題（學長姊整理的題目）、學生的備審資料（先拿掉姓名、學校與他人資訊）。", "keywords": ["模擬口試", "甄試說明", "歷年考題", "備審資料", "去識別化"], "img": "slides/slide_063.jpg", "thumb": "thumbs/slide_063.jpg", "audio": "audio/slide_063.mp3", "dur": 21.048}, {"n": 64, "section": "模組五｜升學選擇與模擬面試", "title": "三種題目，各練幾題", "kind": "三題型", "intro": "請 AI 根據這些資料，出三種題目：專業題，例如你的調查怎麼確定不是巧合？動機題，例如為什麼選我們系，不選隔壁系？情境題，例如組員臨時退出，你會怎麼辦？最常被追問的，就是自己寫過的內容。", "visual": "三張卡：專業題「你的調查，怎麼確定不是巧合？」、動機題「為什麼選我們系，不選隔壁系？」、情境題「組員臨時退出，你會怎麼辦？」；下方提醒「最常被追問的，是自己寫過的內容」。", "keywords": ["專業題", "動機題", "情境題", "面試練習"], "img": "slides/slide_064.jpg", "thumb": "thumbs/slide_064.jpg", "audio": "audio/slide_064.mp3", "dur": 22.536}, {"n": 65, "section": "模組五｜升學選擇與模擬面試", "title": "扮演教授，一次只問一題", "kind": "提示詞範例", "intro": "開始練習，用這一段提示詞：請你扮演目標校系的面試教授，一次只問我一個問題；收到我的回答後，先給簡短回饋，再繼續提問；追問我說得不清楚的地方；第五題結束後，給我三點建議。「一次只問一題」很重要，不然它會一口氣丟出十個問題。可以的話，改成語音對話來練，因為說出口，比打字更接近真正的面試。", "visual": "左側「可以改成語音對話」提示詞：請你扮演【目標校系】的面試教授，一次只問我一個問題，收到回答後先給簡短回饋再繼續提問，追問說得不清楚的地方，第五題結束後給我三點建議。右側「這樣寫的用意」：一次只問一題、先回饋再追問、可以改成語音對話；底部「說出口，比打字更接近真正的面試」。", "keywords": ["提示詞", "模擬面試", "一次只問一題", "語音對話"], "img": "slides/slide_065.jpg", "thumb": "thumbs/slide_065.jpg", "audio": "audio/slide_065.mp3", "dur": 32.136}, {"n": 66, "section": "模組五｜升學選擇與模擬面試", "title": "開口練習，三個提醒", "kind": "三個提醒", "intro": "練習的時候，有三個提醒。第一，先練一分鐘，講重點，不背稿。第二，同一題練三次，每次只改一個地方。第三，最後一定要找真人練一次；眼神、停頓，要由老師來看。", "visual": "左側插畫是學生與螢幕中的面試教授對話；右側三張卡：先練一分鐘（講重點，不背稿）、同一題練三次（每次只改一個地方）、最後找真人練一次（眼神、停頓，要由老師來看）。", "keywords": ["開口練習", "一分鐘", "練三次", "真人練習"], "img": "slides/slide_066.jpg", "thumb": "thumbs/slide_066.jpg", "audio": "audio/slide_066.mp3", "dur": 20.064}, {"n": 67, "section": "模組五｜升學選擇與模擬面試", "title": "STAR 結構，把話說清楚", "kind": "四格流程", "intro": "學生講故事，常常講了很久，還沒有講到重點，可以用 STAR 結構。S 是情境，那時候發生什麼事？T 是任務，我要解決什麼？A 是行動，我自己做了什麼？R 是結果，有什麼改變？四個裡面，行動要說得最多，因為教授想知道的，是你做了什麼。", "visual": "四張並排卡：S 情境（那時候發生什麼事？）、T 任務（我要解決什麼？）、A 行動（我自己做了什麼？）、R 結果（有什麼改變？）；下方提醒「A 要說得最多」。", "keywords": ["STAR", "情境", "任務", "行動", "結果"], "img": "slides/slide_067.jpg", "thumb": "thumbs/slide_067.jpg", "audio": "audio/slide_067.mp3", "dur": 27.72}, {"n": 68, "section": "模組五｜升學選擇與模擬面試", "title": "同一個經驗，兩種說法", "kind": "改寫對照", "intro": "聽聽看，差別在哪裡。原本是：成果發表那次很慘，大家都很忙，後來還是完成了，學到團隊合作。改成 STAR：發表前三天，負責海報的同學生病了，這是情境和任務；我把工作拆成四份，自己先畫草圖，這是行動；結果提早一天印好，之後我們都會先排備案。", "visual": "左側紅框是原本的說法：「成果發表那次很慘，大家都很忙，後來還是完成了，學到團隊合作。」右側 STAR 拆解：S、T 發表前三天負責海報的同學生病了；A 我把工作拆成四份，自己先畫草圖；R 提早一天印好，之後我們都會先排備案。", "keywords": ["STAR", "成果發表", "改寫", "面試回答"], "img": "slides/slide_068.jpg", "thumb": "thumbs/slide_068.jpg", "audio": "audio/slide_068.mp3", "dur": 27.552}, {"n": 69, "section": "模組五｜升學選擇與模擬面試", "title": "請 AI 修口語，但不加內容", "kind": "提示詞範例", "intro": "口語的部分，也可以請 AI 修口語，但不加內容。貼上自己的口說逐字稿，請它標出贅詞和太長的句子，告訴我 STAR 裡少了哪一段；保留我的用詞和語氣，不要加上我沒說過的經歷或數字。說得太漂亮，卻不像自己，教授一聽就知道。", "visual": "左側「貼上自己的口說逐字稿」提示詞：請標出贅詞和太長的句子，告訴我 STAR 裡少了哪一段，保留我的用詞和語氣，不要加上我沒說過的經歷或數字。右側「這樣寫的用意」：標出贅詞、指出少了哪一段、保留自己的用詞；底部「漂亮但不是自己的話，最容易被識破」。", "keywords": ["提示詞", "修口語", "STAR", "保留用詞", "逐字稿"], "img": "slides/slide_069.jpg", "thumb": "thumbs/slide_069.jpg", "audio": "audio/slide_069.mp3", "dur": 23.472}, {"n": 70, "section": "模組六｜教材設計與校務行政", "title": "模組六：教材設計與校務行政", "kind": "模組扉頁", "intro": "模組六，教材設計和校務行政。這一段，是最能幫你省下時間的地方，從說明會、班會、家長信，到陳情回覆，都可以先有草稿再修改。", "visual": "深紅色模組扉頁：左側圓形徽章裡是簡報圖示，右側白字「模組六　教材設計與校務行政」，下方有信封、日曆、天秤三個小圖示與六段進度條，第六段亮黃色。", "keywords": ["模組六", "教材設計", "校務行政", "省時"], "img": "slides/slide_070.jpg", "thumb": "thumbs/slide_070.jpg", "audio": "audio/slide_070.mp3", "dur": 14.952}, {"n": 71, "section": "模組六｜教材設計與校務行政", "title": "說明會簡報，先給四個條件", "kind": "四條件", "intro": "每年都要辦選課說明會，簡報和講稿，可以請 AI 先打草稿。開口以前，先給它四個條件：對象是高一學生，還是家長？時間有多長，例如 40 分鐘含問答 10 分鐘？依據是哪一份文件，例如今年的選課手冊，還要附頁碼；希望用什麼語氣？白話、溫和，先回應擔心。條件愈清楚，草稿就愈好用。", "visual": "四張欄位卡：對象（高一學生，還是家長？）、時間（40 分鐘，含問答 10 分鐘）、依據（今年的選課手冊，附頁碼）、語氣（白話、溫和、先回應擔心）。", "keywords": ["說明會簡報", "四個條件", "對象", "時間", "依據與語氣"], "img": "slides/slide_071.jpg", "thumb": "thumbs/slide_071.jpg", "audio": "audio/slide_071.mp3", "dur": 33.096}, {"n": 72, "section": "模組六｜教材設計與校務行政", "title": "40 分鐘可以這樣排", "kind": "時間分配", "intro": "以 40 分鐘來說，可以這樣安排：前 5 分鐘先說出大家的擔心；接著用 10 分鐘看懂課程地圖；再用 10 分鐘講班群與數 A、數 B；5 分鐘說明怎麼預約課諮師；最後留 10 分鐘現場問答。AI 寫的講稿，日期、學分和流程，一定要一項一項對過手冊。", "visual": "橫向時間帶：5 分鐘先說出大家的擔心、10 分鐘看懂課程地圖、10 分鐘班群與數 A 數 B、5 分鐘怎麼預約課諮師、10 分鐘現場問答；下方提醒「日期、學分、流程，逐項對過手冊」。", "keywords": ["40 分鐘", "說明會流程", "課程地圖", "問答"], "img": "slides/slide_072.jpg", "thumb": "thumbs/slide_072.jpg", "audio": "audio/slide_072.mp3", "dur": 24.912}, {"n": 73, "section": "模組六｜教材設計與校務行政", "title": "用火鍋來說明學分", "kind": "比喻圖解", "intro": "班會課要講學分，學生很容易睡著，換一個比喻就不一樣了。火鍋的湯底，就是部定必修，每個人都一樣；店裡的招牌料，是校訂必修，每一間學校都不同；自己挑的配料，就是選修。三種加起來，份量吃到 150，才算吃飽，可以畢業。", "visual": "左側插畫是學生圍著火鍋討論，旁邊有「選課探索卡」；右側三個比喻：湯底＝部定必修（每個人都一樣）、招牌料＝校訂必修（每間店不同）、自選配料＝選修（挑自己想吃的）；底部「份量吃到 150，才算吃飽」。", "keywords": ["火鍋比喻", "部定必修", "校訂必修", "選修", "150 學分"], "img": "slides/slide_073.jpg", "thumb": "thumbs/slide_073.jpg", "audio": "audio/slide_073.mp3", "dur": 25.08}, {"n": 74, "section": "模組六｜教材設計與校務行政", "title": "30 分鐘，互動班會", "kind": "時間分配", "intro": "再加上一個 30 分鐘的互動班會：先用 5 分鐘講火鍋比喻、說明規則；再用 12 分鐘，每一組抽一張人物卡，替他排三年的課；8 分鐘互相檢查：學分夠嗎？門檻過嗎？最後 5 分鐘，寫下自己的一個疑問。人物卡可以請 AI 先出五張，全部用虛構的學生。", "visual": "橫向時間帶：5 分鐘火鍋比喻說明規則、12 分鐘小組抽人物卡排三年的課、8 分鐘互相檢查（學分夠嗎？門檻過嗎？）、5 分鐘寫下自己的一個疑問；下方提醒「人物卡用虛構學生，請 AI 出五張」。", "keywords": ["互動班會", "30 分鐘", "人物卡", "小組活動"], "img": "slides/slide_074.jpg", "thumb": "thumbs/slide_074.jpg", "audio": "audio/slide_074.mp3", "dur": 26.568}, {"n": 75, "section": "模組六｜教材設計與校務行政", "title": "學習單，留下諮詢的線索", "kind": "三題學習單", "intro": "學習單，留下諮詢的線索。探索十八學群的學習單，可以只放三題：第一題，我喜歡做的三件事，從生活開始，不從科系開始；第二題，我想認識的三個學群，各寫一個原因、一個疑問；第三題，我想請課諮師幫忙的事，勾選選課、學群或升學管道。回收以後，就知道該先約誰。", "visual": "三張編號卡：1 我喜歡做的三件事（從生活開始，不從科系開始）、2 我想認識的三個學群（各寫一個原因、一個疑問）、3 我想請課諮師幫忙的事（勾選選課、學群、升學管道）；下方「回收以後，就知道該先約誰」。", "keywords": ["學習單", "十八學群", "諮詢線索", "個別諮詢"], "img": "slides/slide_075.jpg", "thumb": "thumbs/slide_075.jpg", "audio": "audio/slide_075.mp3", "dur": 29.64}, {"n": 76, "section": "模組六｜教材設計與校務行政", "title": "給家長的信，三段就夠了", "kind": "三段式", "intro": "給家長的信，三段就夠了。第一段先同理，例如：看到孩子選課，您可能比他還緊張。第二段，說清楚一件事：選課時間、方式、在哪裡查。第三段，邀請家長一起陪伴：請先聽他說，再問他，需要我幫什麼？", "visual": "左側插畫是老師與家長對談、旁邊有致家長信與 Q&A；右側三段：第一段先同理「看到孩子選課，您可能比他還緊張。」、第二段說清楚一件事（選課時間、方式、在哪裡查）、第三段邀請一起陪伴「請先聽他說，再問：需要我幫什麼？」", "keywords": ["家長信", "三段式", "同理", "親師溝通"], "img": "slides/slide_076.jpg", "thumb": "thumbs/slide_076.jpg", "audio": "audio/slide_076.mp3", "dur": 24.096}, {"n": 77, "section": "模組六｜教材設計與校務行政", "title": "二十題問答，一次整理好", "kind": "表格", "intro": "家長最常問的問題，可以整理成二十題。每一題，除了白話的回答，還要加上兩個欄位：依據在哪一頁，例如選課輔導手冊第 12 頁；還有什麼時候更新。這樣，就算是第一年當課諮師的新老師，也能回答得很安心。", "visual": "問答欄位表：問題（選錯班群，可以換嗎？）、白話回答（可以申請，但要補修差的學分）、依據（選課輔導手冊第 12 頁）、更新日期（115 年 9 月）；底部「每題都有依據，新老師也能回答」。", "keywords": ["二十題問答", "白話回答", "依據", "更新日期"], "img": "slides/slide_077.jpg", "thumb": "thumbs/slide_077.jpg", "audio": "audio/slide_077.mp3", "dur": 22.368}, {"n": 78, "section": "模組六｜教材設計與校務行政", "title": "一整年的工作，排成一張表", "kind": "年度表格", "intro": "課諮的工作，是一整年的長跑，請 AI 排成一張表。高一上學期認識課程地圖，下學期選班群、數 A 或數 B；高二上學期加深加廣選課，下學期成果盤點、轉班群；高三上學期學分預檢、選管道，下學期志願、面試、分科。別忘了多加一欄，寫上每一件事，要跟哪個處室一起做。", "visual": "年度工作表：高一上學期認識課程地圖、下學期選班群與數 A 或數 B；高二上學期加深加廣選課、下學期成果盤點與轉班群；高三上學期學分預檢與選管道、下學期志願面試分科；底部「再加一欄：哪個處室一起做」。", "keywords": ["年度工作", "高一高二高三", "上學期下學期", "處室協作"], "img": "slides/slide_078.jpg", "thumb": "thumbs/slide_078.jpg", "audio": "audio/slide_078.mp3", "dur": 29.328}, {"n": 79, "section": "模組六｜教材設計與校務行政", "title": "社群聚會，不只是開會", "kind": "時間分配", "intro": "課諮師的專業社群，90 分鐘可以這樣用：先用 10 分鐘暖場，說說這個月的好消息；40 分鐘研討兩個去識別化的個案；25 分鐘統一常見問題的說法；最後 15 分鐘分工，更新共同的筆記本。累積一年，你就有一本新進課諮師的手冊了。", "visual": "橫向時間帶：10 分鐘暖場（這個月的好消息）、40 分鐘研討兩個去識別化的個案、25 分鐘統一常見問題的說法、15 分鐘分工更新共同筆記本；底部「會後的產出，就是新進課諮師手冊」。", "keywords": ["社群聚會", "去識別化個案", "共同筆記本", "新進手冊"], "img": "slides/slide_079.jpg", "thumb": "thumbs/slide_079.jpg", "audio": "audio/slide_079.mp3", "dur": 23.976}, {"n": 80, "section": "模組六｜教材設計與校務行政", "title": "陳情和申訴，程序不一樣", "kind": "對照表", "intro": "有時候，家長或學生會對選課的限制，或是繁星的資格，提出不同的意見。陳情，是對學校有意見或建議，依機關的陳情規定處理；學生申訴，是認為學校的措施損害權益，收到或知道後 30 日內，要書面提出，由學校的申訴評議委員會處理。兩種程序不一樣，先分清楚，再動筆回覆。", "visual": "左右對照：陳情（對學校有意見或建議，依機關的陳情規定處理）；學生申訴（認為學校的措施損害權益，收到或知道後 30 日內，書面提出）；下方「先分清楚，再動筆回覆」。", "keywords": ["陳情", "學生申訴", "30 日", "程序"], "img": "slides/slide_080.jpg", "thumb": "thumbs/slide_080.jpg", "audio": "audio/slide_080.mp3", "dur": 29.64}, {"n": 81, "section": "模組六｜教材設計與校務行政", "title": "回覆三段式，態度要溫和", "kind": "三段式", "intro": "回覆的草稿，可以用三段式：第一段，背景說明，表示我們聽懂了對方關心的事，例如您關心繁星校內推薦的計算方式；第二段，調查結果，清楚寫出依據哪一條規定；第三段，處理及改善情形，說出學校接下來會做什麼。態度要溫和，不辯解、不說教、不揭露個資。", "visual": "三欄卡片：背景說明「您關心繁星校內推薦的計算方式。」、調查結果「經查，校內推薦原則第 3 條規定……」、處理及改善情形「我們會提早兩週公告試算說明。」；底部「不辯解、不說教、不揭露個資」。", "keywords": ["回覆三段式", "背景說明", "調查結果", "改善情形", "不揭露個資"], "img": "slides/slide_081.jpg", "thumb": "thumbs/slide_081.jpg", "audio": "audio/slide_081.mp3", "dur": 27.0}, {"n": 82, "section": "模組六｜教材設計與校務行政", "title": "AI 幫忙比對，人來負責", "kind": "四步驟", "intro": "合規的比對，也可以請 AI 幫忙，但是要守住順序：只上傳法規和校內規定，不上傳陳情人的資料；請它找出相關條文和可能的漏洞；承辦人回查條文，確認是現行版本；最後依程序會辦、核定，再送出。AI 的意見，不是法律意見。", "visual": "四個步驟卡：1 上傳法規和校內規定，不上傳陳情人的資料；2 請 AI 找出相關條文和可能的漏洞；3 承辦人回查條文，確認是現行版本；4 依程序會辦、核定，再送出。底部「AI 的意見，不是法律意見」。", "keywords": ["法規比對", "承辦人回查", "現行版本", "AI 不是法律意見"], "img": "slides/slide_082.jpg", "thumb": "thumbs/slide_082.jpg", "audio": "audio/slide_082.mp3", "dur": 23.376}, {"n": 83, "section": "結語", "title": "回到人，回到學生", "kind": "結語扉頁", "intro": "最後，我們回到最重要的事：回到人，回到學生。AI 省下來的時間，要用在哪裡？答案很清楚，是留給坐在你面前的學生。", "visual": "深綠色結語扉頁：左側圓形徽章裡是手捧愛心的圖示，右側白字「回到人　回到學生」，下方有機器人、人像、幼苗三個小圖示與六段進度條全亮。", "keywords": ["結語", "回到人", "回到學生", "陪伴"], "img": "slides/slide_083.jpg", "thumb": "thumbs/slide_083.jpg", "audio": "audio/slide_083.mp3", "dur": 14.112}, {"n": 84, "section": "結語", "title": "AI 處理資料，老師陪伴學生", "kind": "對照圖解", "intro": "簡報裡有一個很重要的分工：交給 AI 的，是比對、草稿、查規章、排版；留給老師的，是看著學生的眼睛，聽懂他的迷惘，給學生真正的陪伴。這件事，只有我們做得到。", "visual": "左側插畫是老師與學生面對面談話，牆上標語寫「了解自己、探索未來、做出選擇、成就夢想」；右側兩張對照卡：交給 AI（比對、草稿、查規章、排版）、留給老師（看著學生的眼睛，聽懂他的迷惘）。", "keywords": ["分工", "AI 處理資料", "老師陪伴", "迷惘"], "img": "slides/slide_084.jpg", "thumb": "thumbs/slide_084.jpg", "audio": "audio/slide_084.mp3", "dur": 18.096}, {"n": 85, "section": "結語", "title": "三件事，不交給 AI", "kind": "三不卡片", "intro": "還有三件事，請不要交給 AI。第一，情緒和危機，馬上找輔導教師與相關人員。第二，最後的決定，不管是畢業、成績，還是志願，都由人來決定。第三，對人的承諾，不要讓 AI 替你向學生或家長保證任何結果。", "visual": "三張編號卡：1 情緒和危機（馬上找輔導教師與相關人員）、2 最後的決定（畢業、成績、志願，由人來決定）、3 對人的承諾（不讓 AI 替你保證任何結果）。", "keywords": ["三件事不交給 AI", "情緒危機", "最後決定", "對人的承諾"], "img": "slides/slide_085.jpg", "thumb": "thumbs/slide_085.jpg", "audio": "audio/slide_085.mp3", "dur": 24.048}, {"n": 86, "section": "結語", "title": "一週內，做三件事", "kind": "三件事", "intro": "看完影片，請在一個星期以內，做三件事。第一，建好學校的筆記本，先放課程計畫書和選課手冊兩份文件就好。第二，拿一個棘手的問題來試試看，記得先去識別化，再核對它的建議。第三，把一個好用的提示詞，傳給你的課諮師夥伴。", "visual": "三張編號卡：1 建好學校的筆記本（先放課程計畫書和選課手冊）、2 拿一個棘手的問題來試（先去識別化，再核對它的建議）、3 分享一個好用的提示詞（傳給你的課諮師夥伴）。", "keywords": ["一週行動", "建筆記本", "去識別化", "分享提示詞"], "img": "slides/slide_086.jpg", "thumb": "thumbs/slide_086.jpg", "audio": "audio/slide_086.mp3", "dur": 25.536}, {"n": 87, "section": "結語", "title": "用 AI 處理瑣事，用心陪伴孩子", "kind": "結語", "intro": "最後，幫大家整理成三句話：資料要有出處，個資要先拿掉，決定留給人來做。用 AI 處理瑣事，用心陪伴孩子；也歡迎把你們學校的做法，分享給課諮師夥伴。謝謝大家，我們下次見。", "visual": "三張並排卡都打勾：資料要有出處、個資要先拿掉、決定留給人來做；底部橘色提醒「把你的做法，分享給夥伴」。", "keywords": ["三句話", "資料有出處", "個資拿掉", "決定留給人", "分享夥伴"], "img": "slides/slide_087.jpg", "thumb": "thumbs/slide_087.jpg", "audio": "audio/slide_087.mp3", "dur": 20.304}];
+let cur = 0;
+let autoTimer = null;
+let narrating = false;
+let narrateTimer = null;
+const audio = new Audio();
+audio.preload = 'auto';
+
+const mainImg=$('mainImg'), titleEl=$('title'), bodyEl=$('body'), chip=$('chip'), sectionEl=$('sectionchip'),
+      strip=$('strip'), jumpIn=$('jumpIn'), fsImg=$('fsImg'), fsCount=$('fsCount'), fs=$('fs'), badge=$('badge'),
+      audioRow=$('audioRow'), audioTime=$('audioTime'), audioBtn=$('audioBtn'), prog=$('progBar'), fsProg=$('fsProgBar');
+
+function fmt(t){ if(!isFinite(t)) return '0:00'; t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+function splitParas(text){
+  const s = text.split(/(?<=[。！？])/).map(x=>x.trim()).filter(Boolean);
+  const out=[]; let buf='';
+  for(const x of s){ buf += x; if(buf.length >= 85){ out.push(buf); buf=''; } }
+  if(buf) out.push(buf);
+  return out;
+}
+// build thumbnails
+SLIDES.forEach((s,i)=>{
+  const d=document.createElement('div'); d.className='thumb'; d.title=`P.${String(s.n).padStart(3,'0')} ${s.title}`;
+  const im=document.createElement('img'); im.loading='lazy'; im.src=s.thumb; im.alt=''; d.appendChild(im);
+  const tn=document.createElement('span'); tn.className='tn'; tn.textContent='P.'+String(s.n).padStart(2,'0'); d.appendChild(tn);
+  d.onclick=()=>go(i); strip.appendChild(d);
+});
+
+function setAudioRate(){ try{ audio.playbackRate = parseFloat($('rateSel').value)||1; }catch(e){} }
+function updateAudioUI(){
+  const s = SLIDES[cur];
+  const d = isFinite(audio.duration) && audio.duration>0 ? audio.duration : s.dur;
+  audioTime.textContent = fmt(audio.currentTime||0) + ' / ' + fmt(d);
+  const pct = d ? Math.min(100, ((audio.currentTime||0)/d)*100) : 0;
+  prog.style.width = pct + '%'; fsProg.style.width = pct + '%';
+  audioRow.classList.toggle('playing', narrating && !audio.paused);
+  audioBtn.textContent = (narrating && !audio.paused) ? '⏸ 暫停' : '▶ 播放';
+}
+function loadAudioForCurrent(){
+  clearTimeout(narrateTimer);
+  try{ audio.pause(); }catch(e){}
+  audio.src = SLIDES[cur].audio;
+  audio.currentTime = 0;
+  setAudioRate();
+  updateAudioUI();
+}
+function playCurrentAudio(){
+  setAudioRate();
+  audio.play().catch(err=>{
+    badge.textContent='無法播放語音，請再點一次播放鈕';
+    badge.classList.add('show');
+    narrating=false; uiReset(false);
+  });
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function render(){
+  const s = SLIDES[cur];
+  mainImg.src = s.img; mainImg.alt = `P.${String(s.n).padStart(3,'0')} ${s.title}`;
+  fsImg.src = s.img;
+  chip.textContent = `第 ${s.n} / ${TOTAL} 頁`;
+  sectionEl.textContent = s.section + '　·　' + s.kind;
+  titleEl.textContent = s.title;
+  bodyEl.innerHTML = splitParas(s.intro).map(p=>`<p>${esc(p)}</p>`).join('') +
+    `<div class="tags">${s.keywords.map(k=>`<span class="tag">${esc(k)}</span>`).join('')}</div>` +
+    `<details class="vis"><summary>本頁畫面說明（投影片視覺元素）</summary><p>${esc(s.visual)}</p></details>`;
+  fsCount.textContent = `P.${String(s.n).padStart(3,'0')} / ${TOTAL}`;
+  jumpIn.value = s.n;
+  document.querySelectorAll('.thumb').forEach((t,i)=>t.classList.toggle('active', i===cur));
+  const at = document.querySelectorAll('.thumb')[cur];
+  if(at) at.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+  loadAudioForCurrent();
+  if(narrating) playCurrentAudio();
+}
+
+function go(i){
+  i = Math.max(0, Math.min(TOTAL-1, i));
+  if(i===cur && audio.src) return;
+  cur = i; render();
+}
+function nextS(){ if(cur<TOTAL-1) go(cur+1); else { stopPlay(); badge.textContent='已是最後一頁'; badge.classList.add('show'); setTimeout(()=>badge.classList.remove('show'),1400); } }
+function prevS(){ if(cur>0) go(cur-1); }
+
+// ---- 播放控制 ----
+function secs(){ let v=parseInt($('secIn').value)||8; return Math.max(1,v)*1000; }
+function uiReset(resetAudioBtn=true){
+  $('autoBtn').classList.remove('on'); $('autoBtn').innerHTML='▶ 自動播放';
+  $('speakBtn').classList.remove('on'); $('speakBtn').innerHTML='🔊 播放旁白';
+  $('fsAuto').innerHTML='▶ 自動播放'; $('fsSpeak').innerHTML='🔊 播放旁白';
+  badge.classList.remove('show');
+  if(resetAudioBtn){ audioBtn.textContent='▶ 播放'; }
+  audioRow.classList.remove('playing');
+}
+function stopPlay(){
+  clearInterval(autoTimer); autoTimer=null;
+  clearTimeout(narrateTimer); narrateTimer=null;
+  narrating=false;
+  try{ audio.pause(); }catch(e){}
+  uiReset();
+}
+function startTimer(){
+  stopPlay(); autoTimer=setInterval(nextS, secs());
+  $('autoBtn').classList.add('on'); $('autoBtn').innerHTML='⏸ 停止播放';
+  $('fsAuto').innerHTML='⏸ 停止播放';
+  badge.textContent='自動播放中（依秒數換頁）…'; badge.classList.add('show');
+}
+function startNarrate(){
+  stopPlay(); narrating=true;
+  $('speakBtn').classList.add('on'); $('speakBtn').innerHTML='⏹ 停止朗讀';
+  $('autoBtn').classList.add('on'); $('autoBtn').innerHTML='⏸ 停止播放';
+  $('fsSpeak').innerHTML='⏹ 停止朗讀'; $('fsAuto').innerHTML='⏸ 停止播放';
+  badge.textContent='旁白播放中…'; badge.classList.add('show');
+  playCurrentAudio();
+}
+function isPlaying(){ return !!autoTimer || narrating; }
+function startPlay(){ $('waitSpeak').checked ? startNarrate() : startTimer(); }
+function togglePlay(){ isPlaying() ? stopPlay() : startPlay(); }
+
+audio.addEventListener('timeupdate', updateAudioUI);
+audio.addEventListener('durationchange', updateAudioUI);
+audio.addEventListener('play', updateAudioUI);
+audio.addEventListener('pause', updateAudioUI);
+audio.addEventListener('ended', ()=>{
+  updateAudioUI();
+  if(narrating){
+    if(cur < TOTAL-1){
+      badge.textContent='旁白播放中…';
+      narrateTimer=setTimeout(()=>{ if(narrating) nextS(); }, 900);
+    } else {
+      narrating=false; uiReset();
+      badge.textContent='已播放完最後一頁'; badge.classList.add('show');
+      setTimeout(()=>badge.classList.remove('show'),1600);
+    }
+  }
+});
+audio.addEventListener('error', ()=>{
+  if(!audio.src) return;
+  badge.textContent='找不到本頁旁白音檔'; badge.classList.add('show');
+  if(narrating){ narrating=false; uiReset(); }
+});
+function toggleAudio(){
+  if(audio.paused){
+    // 手動播放本頁旁白：不自動換頁，只播這一頁
+    if(isPlaying()) stopPlay();
+    setAudioRate(); audio.play().catch(()=>{});
+  } else { audio.pause(); }
+}
+$('audioBtn').onclick = toggleAudio;
+$('autoBtn').onclick=togglePlay;
+$('fsAuto').onclick=togglePlay;
+$('speakBtn').onclick=()=>{ narrating?stopPlay():startNarrate(); };
+$('fsSpeak').onclick=()=>{ narrating?stopPlay():startNarrate(); };
+$('rateSel').addEventListener('change',()=>{ setAudioRate(); });
+$('next').onclick=nextS; $('prev').onclick=prevS;
+$('fsNext').onclick=nextS; $('fsPrev').onclick=prevS;
+
+jumpIn.addEventListener('change',()=>{ let v=parseInt(jumpIn.value)||1; v=Math.max(1,Math.min(TOTAL,v)); go(v-1); });
+
+// ---- fullscreen ----
+function openFS(){
+  fs.classList.add('show');
+  fsImg.src=SLIDES[cur].img;
+  fsCount.textContent=`P.${String(SLIDES[cur].n).padStart(3,'0')} / ${TOTAL}`;
+  updateAudioUI();
+  if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+}
+function closeFS(){
+  fs.classList.remove('show');
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+$('fsBtn').onclick=openFS; $('fsExit').onclick=closeFS;
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement && fs.classList.contains('show')) closeFS(); });
+
+// ---- theme ----
+$('themeBtn').onclick=()=>{
+  const dark=document.body.getAttribute('data-theme')!=='dark';
+  document.body.setAttribute('data-theme',dark?'dark':'light');
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  $('themeBtn').innerHTML=dark?'☀️ 淺色':'🌙 深色';
+};
+document.documentElement.setAttribute('data-theme','light');
+document.body.setAttribute('data-theme','light');
+
+// ---- keyboard ----
+document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){ nextS(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ prevS(); }
+  else if(e.key===' '){ e.preventDefault(); toggleAudio(); }
+  else if(e.key==='Escape'){ if(fs.classList.contains('show')) closeFS(); }
+  else if(e.key==='f'||e.key==='F'){ fs.classList.contains('show')?closeFS():openFS(); }
+});
+
+// ---- swipe (touch) ----
+function addSwipe(el){
+  let x0=null;
+  el.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
+  el.addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>45){ dx<0?nextS():prevS(); } x0=null;
+  },{passive:true});
+}
+addSwipe(document.querySelector('.slide-pane'));
+addSwipe(fs);
+strip.addEventListener('wheel',e=>{ if(e.deltaY){ strip.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
+window.addEventListener('beforeunload',()=>{ try{ audio.pause(); }catch(e){} });
+render();
+
+</script>
+</body>
+</html>
